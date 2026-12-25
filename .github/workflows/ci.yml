@@ -22,7 +22,7 @@ jobs:
       - name: Format
         run: test -z "$(gofmt -l cmd internal sim sdk web migrations | tee /dev/stderr)"
       - run: go vet ./...
-      - uses: golangci/golangci-lint-action@v10
+      - uses: golangci/golangci-lint-action@v10.0.0
         with: {version: v2.16.0}
       - name: Unit, property, crash and database tests
         run: go test -race ./...
