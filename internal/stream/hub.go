@@ -2,6 +2,7 @@
 package stream
 
 import (
+	"cmp"
 	"context"
 	"crypto/tls"
 	"errors"
@@ -153,10 +154,11 @@ func (h *Hub) Connect(ctx context.Context, s *connect.BidiStream[pb.AgentMessage
 	go func() { recvErr <- h.receive(ctx, me, s) }()
 	select {
 	case err = <-recvErr:
-	case err = <-sendErr:
-	case <-ctx.Done():
+	case <-ctx.Done(): // the sender failed, or a newer stream took over
 	}
-	return err
+	// Returning closes the response, so the sender has to be done with it.
+	cancel()
+	return cmp.Or(<-sendErr, err)
 }
 
 func (h *Hub) add(c *conn) {
