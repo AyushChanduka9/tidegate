@@ -1,0 +1,21 @@
+{
+  "runs": 10,
+  "lease_ttl_seconds": 5,
+  "takeover_seconds": [
+    3.7241945039999997,
+    3.824858464,
+    5.430311756,
+    4.998535041,
+    5.099121077,
+    5.268522537,
+    4.327114502,
+    3.4495883,
+    5.012844911,
+    5.146041491
+  ],
+  "p50_seconds": 5.012844911,
+  "max_seconds": 5.430311756,
+  "waves_skipped_or_repeated": 0,
+  "rollouts_not_completed": 0,
+  "measured_unix": 1798144598
+}

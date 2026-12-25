@@ -1,0 +1,98 @@
+# The whole system on one machine: two control plane replicas, their
+# dependencies and a demo fleet of 80 servers. Use the Makefile.
+name: tidegate
+
+x-tools: &tools
+  image: tidegate-tools
+  build: {context: ../.., target: tools}
+
+x-control-plane: &control-plane
+  <<: *tools
+  # Bake times are ten times shorter than in production, so a demo rollout
+  # takes about two minutes.
+  command: [tidegated, --time-scale, "0.1", --trial, 5s, --lost-after, 15s]
+  volumes: [pki:/data/pki:ro, blobs:/data/blobs]
+  depends_on:
+    postgres: {condition: service_healthy}
+    pki: {condition: service_completed_successfully}
+  restart: unless-stopped
+
+x-control-plane-env: &control-plane-env
+  TIDEGATE_DSN: postgres://tidegate:tidegate@postgres:5432/tidegate
+  TIDEGATE_PROMETHEUS: http://prometheus:9090
+  TIDEGATE_BLOBS: /data/blobs
+  TIDEGATE_PKI: /data/pki
+  # For this laptop only. The ports are bound to localhost.
+  TIDEGATE_TOKENS: demo:approver:local-demo-token-1,ci:publisher:local-demo-token-2
+  TIDEGATE_REVIEWER: ${TIDEGATE_REVIEWER:-off}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment: {POSTGRES_USER: tidegate, POSTGRES_PASSWORD: tidegate, POSTGRES_DB: tidegate}
+    volumes: [postgres:/var/lib/postgresql/data]
+    healthcheck: {test: [CMD-SHELL, "pg_isready -U tidegate -h 127.0.0.1"], interval: 1s, timeout: 3s, retries: 60}
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    volumes: [./prometheus.yml:/etc/prometheus/prometheus.yml:ro]
+
+  pki:
+    <<: *tools
+    command: [tg, pki, init, /data/pki, --hosts, "tidegated-a,tidegated-b,localhost"]
+    volumes: [pki:/data/pki]
+
+  tidegated-a:
+    <<: *control-plane
+    environment: {<<: *control-plane-env, TIDEGATE_NAME: a}
+    ports: ["127.0.0.1:8080:8080"]
+
+  tidegated-b:
+    <<: *control-plane
+    environment: {<<: *control-plane-env, TIDEGATE_NAME: b}
+
+  sim:
+    <<: *tools
+    command: [tidegate-sim, fleet]
+    environment:
+      TIDEGATE_URL: http://tidegated-a:8080
+      TIDEGATE_SERVERS: https://tidegated-a:7443,https://tidegated-b:7443
+      TIDEGATE_TOKEN: local-demo-token-1
+      TIDEGATE_PKI: /data/pki
+    volumes: [pki:/data/pki:ro]
+    depends_on: [tidegated-a, tidegated-b, prometheus]
+    restart: unless-stopped
+
+  # Runs replays and benchmarks. Started by hand in a project of its own.
+  bench:
+    <<: *tools
+    profiles: [tools]
+    entrypoint: [tidegate-sim]
+    user: root # writes results into the working copy
+    working_dir: /work
+    environment: {TIDEGATE_SIM_WORK: /dev/shm/tidegate}
+    shm_size: 2g
+    volumes: [../..:/work]
+    networks: {default: {aliases: [sim]}}
+    depends_on:
+      postgres: {condition: service_healthy}
+      prometheus: {condition: service_started}
+
+  # A Go toolchain, so nothing has to be installed.
+  go:
+    image: golang:1.27.5-trixie
+    profiles: [tools]
+    working_dir: /src
+    environment:
+      TIDEGATE_TEST_DSN: postgres://tidegate:tidegate@postgres:5432/tidegate
+    volumes: [../..:/src, gomod:/go/pkg/mod, gocache:/root/.cache/go-build]
+    depends_on:
+      postgres: {condition: service_healthy}
+
+volumes:
+  postgres:
+  blobs:
+  pki:
+  gomod:
+  gocache:

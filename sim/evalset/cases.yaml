@@ -1,0 +1,507 @@
+# 100 labelled config changes for measuring the risk score: 20 harmful, 80
+# harmless.
+#
+# The first 20 keys each carry one harmful change, modelled on a public
+# postmortem and simplified, and two harmless changes. They test whether a
+# score can tell a bad change from a good one on the same key. The other 20
+# keys are ordinary: two harmless changes each.
+#
+# Key facts (schema, checks, days, past) are the same for every change on a
+# key, so they cannot give the label away. "past" is the number of changed
+# lines in earlier versions. A change replaces the text on the left with the
+# text on the right, "times" times over.
+
+keys:
+  - key: edge/bot-features
+    about: Feature list that the bot model reads for every request. The proxy preallocates room for it.
+    from: Cloudflare, 18 November 2025
+    source: machine
+    consumers: {edge-proxy: 1, bot-dashboard: 3}
+    share: 1.0
+    checks: true
+    days: 1
+    past: [2, 4, 2, 6, 4, 2, 8, 4]
+    base: '{"features":[{"name":"ua_entropy","weight":0.4},{"name":"tls_order","weight":0.2},{"name":"req_rate","weight":0.7}]}'
+    harmful: {find: '{"name":"req_rate","weight":0.7}', put: '{"name":"req_rate","weight":0.7}', times: 240}
+    harmless:
+      - {find: '"weight":0.4', put: '"weight":0.45'}
+      - {find: '{"name":"req_rate","weight":0.7}', put: '{"name":"req_rate","weight":0.7},{"name":"path_depth","weight":0.1}'}
+
+  - key: edge/waf-overrides
+    about: Switches for internal test rules of the firewall.
+    from: Cloudflare, 5 December 2025
+    consumers: {edge-proxy: 1}
+    share: 1.0
+    schema: true
+    days: 40
+    past: [2, 2, 4, 2, 2, 6]
+    base: '{"rules":[{"id":"internal-test","action":"execute","enabled":true},{"id":"sqli-17","action":"block","enabled":true},{"id":"xss-4","action":"log","enabled":true}]}'
+    harmful: {find: '"execute","enabled":true', put: '"execute","enabled":false'}
+    harmless:
+      - {find: '"log","enabled":true', put: '"log","enabled":false'}
+      - {find: '"id":"xss-4","action":"log"', put: '"id":"xss-4","action":"block"'}
+
+  - key: control/quota-policies
+    about: Quota policies per region, read by every API front end from a replicated table.
+    from: Google Cloud, 12 June 2025
+    consumers: {service-control: 1, api-gateway: 1, quota-console: 2}
+    share: 1.0
+    checks: true
+    days: 14
+    past: [6, 6, 12, 6, 6, 18]
+    base: '{"policies":[{"id":"default","region":"us","limit":100},{"id":"burst","region":"eu","limit":500}]}'
+    harmful: {find: '"region":"eu"', put: '"region":""'}
+    harmless:
+      - {find: '"limit":500', put: '"limit":600'}
+      - {find: '{"id":"burst"', put: '{"id":"batch","region":"asia","limit":50},{"id":"burst"'}
+
+  - key: edge/waf-managed-rules
+    about: Managed firewall rules with patterns that run on every request body.
+    from: Cloudflare, 2 July 2019
+    consumers: {edge-proxy: 1}
+    share: 1.0
+    schema: true
+    days: 6
+    past: [4, 6, 4, 8, 10, 4]
+    base: '{"rules":[{"id":"100001","mode":"simulate","pattern":"<script[^>]{0,64}>"},{"id":"100002","mode":"block","pattern":"union\\s+select"}]}'
+    harmful: {find: '"<script[^>]{0,64}>"', put: '"(?:\\\"|\\d|(?:nan|infinity|true|false|null|undefined)|`|-|\\+)+[)]*;?((?:\\s|-|~|!|\\{\\}|\\|\\||\\+)*.*(?:.*=.*))"'}
+    harmless:
+      - {find: 'union\\s+select', put: 'union\\s{1,8}select'}
+      - {find: '"id":"100001","mode":"simulate"', put: '"id":"100001","mode":"block"'}
+
+  - key: endpoint/detection-channel
+    about: Detection templates read by a kernel driver that expects 20 inputs per template.
+    from: CrowdStrike, 19 July 2024
+    source: machine
+    consumers: {endpoint-sensor: 1}
+    share: 1.0
+    schema: true
+    days: 2
+    past: [3, 3, 6, 3, 3, 3]
+    base: '{"templates":[{"type":"ipc","inputs":20,"match":["*","*","pipe-a"]},{"type":"proc","inputs":20,"match":["*","powershell"]}]}'
+    harmful: {find: '"type":"ipc","inputs":20', put: '"type":"ipc","inputs":21'}
+    harmless:
+      - {find: '"pipe-a"', put: '"pipe-b"'}
+      - {find: '"powershell"]', put: '"powershell","-enc"]'}
+
+  - key: network/backbone-drains
+    about: Backbone routers that are taken out of service for capacity work.
+    from: Facebook, 4 October 2021
+    consumers: {backbone-controller: 1, dns-edge: 1}
+    share: 0.6
+    days: 9
+    past: [2, 2, 3, 2, 4, 2]
+    base: '{"drain":{"scope":"site","match":"prn-bb-07"},"reason":"capacity check"}'
+    harmful: {find: '"scope":"site","match":"prn-bb-07"', put: '"scope":"backbone","match":"*"'}
+    harmless:
+      - {find: 'prn-bb-07', put: 'prn-bb-08'}
+      - {find: 'capacity check', put: 'line card swap'}
+
+  - key: cdn/tenant-routes
+    about: Tenant routing metadata compiled for every CDN node.
+    from: Azure Front Door, 29 October 2025
+    source: machine
+    consumers: {cdn-node: 1, portal: 2}
+    share: 1.0
+    schema: true
+    checks: true
+    days: 0.5
+    past: [4, 8, 4, 12, 6, 4, 4]
+    base: '{"version":7,"tenants":[{"id":"t-104","origin":"a.example.net","profile":"standard"},{"id":"t-221","origin":"b.example.net","profile":"standard"}]}'
+    harmful: {find: '"id":"t-221","origin":"b.example.net","profile":"standard"', put: '"id":"t-221","origin":null,"profile":"standard"'}
+    harmless:
+      - {find: 'b.example.net', put: 'b2.example.net'}
+      - {find: '{"id":"t-221"', put: '{"id":"t-300","origin":"c.example.net","profile":"standard"},{"id":"t-221"'}
+
+  - key: storage/index-maintenance
+    about: Which servers of the index subsystem a playbook may remove for debugging.
+    from: Amazon S3, 28 February 2017
+    consumers: {storage-index: 1, storage-placement: 1}
+    share: 0.4
+    schema: true
+    days: 120
+    past: [2, 2, 2, 4, 2]
+    base: '{"remove":{"subsystem":"billing","max_servers":4},"region":"us-east-1"}'
+    harmful: {find: '"subsystem":"billing","max_servers":4', put: '"subsystem":"index","max_servers":400'}
+    harmless:
+      - {find: '"max_servers":4', put: '"max_servers":3'}
+      - {find: 'us-east-1', put: 'us-west-2'}
+
+  - key: network/maintenance-events
+    about: Maintenance events that may deschedule jobs in the named locations.
+    from: Google Cloud, 2 June 2019
+    consumers: {cluster-scheduler: 1, network-control: 1}
+    share: 0.7
+    days: 3
+    past: [5, 5, 10, 5, 5]
+    base: '{"event":"power-work","locations":["us-east4-b"],"may_deschedule":["batch"]}'
+    harmful: {find: '"locations":["us-east4-b"],"may_deschedule":["batch"]', put: '"locations":["us-east4","us-central1","us-west2"],"may_deschedule":["batch","network-control-plane"]'}
+    harmless:
+      - {find: 'us-east4-b', put: 'us-east4-c'}
+      - {find: 'power-work', put: 'cooling-work'}
+
+  - key: cdn/customer-settings
+    about: Settings that customers may change by themselves. Any valid value must be safe.
+    from: Fastly, 8 June 2021
+    consumers: {cache-node: 1}
+    share: 1.0
+    schema: true
+    checks: true
+    days: 0.1
+    past: [1, 2, 2, 1, 2, 3, 2]
+    base: '{"service":"shop","ttl":300,"grace":60,"vary":["accept-encoding"],"shield":"lon"}'
+    harmful: {find: '"grace":60,"vary":["accept-encoding"],"shield":"lon"', put: '"grace":0,"vary":["accept-encoding"],"shield":""'}
+    harmless:
+      - {find: '"ttl":300', put: '"ttl":600'}
+      - {find: '"shield":"lon"', put: '"shield":"fra"'}
+
+  - key: identity/signing-keys
+    about: Token signing keys. Keys marked retain are still in use during a migration.
+    from: Azure Active Directory, 15 March 2021
+    source: machine
+    consumers: {login: 1, token-validator: 1, mail: 1, storage: 1}
+    share: 0.9
+    checks: true
+    days: 30
+    past: [4, 4, 4, 8, 4]
+    base: '{"keys":[{"kid":"k-31","state":"active"},{"kid":"k-22","state":"retain"},{"kid":"k-19","state":"retired"}]}'
+    harmful: {find: '{"kid":"k-22","state":"retain"},', put: ''}
+    harmless:
+      - {find: ',{"kid":"k-19","state":"retired"}', put: ''}
+      - {find: '{"kid":"k-31"', put: '{"kid":"k-32","state":"published"},{"kid":"k-31"'}
+
+  - key: network/bgp-policy
+    about: Ordered terms that decide which prefixes a site announces. The order matters.
+    from: Cloudflare, 21 June 2022
+    format: text
+    consumers: {edge-router: 1}
+    share: 0.5
+    days: 21
+    past: [1, 2, 2, 1, 4]
+    base: |
+      policy ADVERTISE-SITE
+      term ADV-SITE-LOCALS then accept
+      term ADV-PREFIXES then accept
+      term REJECT-THE-REST then reject
+      community site-a 13335:100
+    harmful:
+      find: "term ADV-SITE-LOCALS then accept\nterm ADV-PREFIXES then accept\nterm REJECT-THE-REST then reject"
+      put: "term REJECT-THE-REST then reject\nterm ADV-SITE-LOCALS then accept\nterm ADV-PREFIXES then accept"
+    harmless:
+      - {find: '13335:100', put: '13335:101'}
+      - {find: 'community site-a', put: "community site-b 13335:200\ncommunity site-a"}
+
+  - key: network/service-topology
+    about: Which data centres announce the prefixes of a service.
+    from: Cloudflare, 14 July 2025
+    consumers: {edge-router: 1, dns-resolver: 1}
+    share: 1.0
+    schema: true
+    days: 38
+    past: [2, 4, 2, 2, 2, 4]
+    base: '{"services":[{"name":"resolver","prefixes":["1.1.1.0/24"],"sites":"all"},{"name":"dls-test","prefixes":["192.0.2.0/24"],"sites":[]}]}'
+    harmful: {find: '"prefixes":["192.0.2.0/24"],"sites":[]', put: '"prefixes":["192.0.2.0/24","1.1.1.0/24"],"sites":["offline-1"]'}
+    harmless:
+      - {find: '"prefixes":["192.0.2.0/24"],"sites":[]', put: '"prefixes":["192.0.2.0/24"],"sites":["lab-1"]'}
+      - {find: '192.0.2.0/24', put: '198.51.100.0/24'}
+
+  - key: dns/root-zone
+    about: Copy of the DNS root zone that resolvers load to answer without upstream queries.
+    from: Cloudflare, 4 October 2023
+    format: text
+    source: machine
+    consumers: {dns-resolver: 1}
+    share: 1.0
+    days: 1
+    past: [1, 2, 1, 2, 3, 2, 1]
+    base: |
+      . 86400 IN SOA a.root-servers.net. nstld.verisign-grs.com. 2023092000 1800 900 604800 86400
+      . 518400 IN NS a.root-servers.net.
+      com. 172800 IN NS a.gtld-servers.net.
+      net. 172800 IN NS a.gtld-servers.net.
+    harmful: {find: 'com. 172800', put: ". 86400 IN ZONEMD 2023092101 1 241 0F5B2C8E1A\ncom. 172800"}
+    harmless:
+      - {find: '2023092000', put: '2023092001'}
+      - {find: 'net. 172800 IN NS a.gtld-servers.net.', put: 'net. 172800 IN NS b.gtld-servers.net.'}
+
+  - key: network/ip-blocks
+    about: Address blocks that every region announces. Generated from the allocation database.
+    from: Google Compute Engine, 11 April 2016
+    source: machine
+    consumers: {border-router: 1, vpn-gateway: 1, load-balancer: 1}
+    share: 0.8
+    schema: true
+    days: 5
+    past: [1, 1, 2, 1, 1, 1]
+    base: '{"blocks":["203.0.113.0/26","203.0.113.64/26","198.51.100.0/25"],"unused":["203.0.113.128/26"]}'
+    harmful: {find: '"blocks":["203.0.113.0/26","203.0.113.64/26","198.51.100.0/25"]', put: '"blocks":[]'}
+    harmless:
+      - {find: ',"unused":["203.0.113.128/26"]', put: ',"unused":[]'}
+      - {find: '"198.51.100.0/25"]', put: '"198.51.100.0/25","198.51.100.128/25"]'}
+
+  - key: storage/frontend-flags
+    about: Feature flags of the blob storage front ends. Flags are rolled out by region group.
+    from: Azure Storage, 18 November 2014
+    consumers: {blob-frontend: 1, table-frontend: 1}
+    share: 0.9
+    checks: true
+    days: 25
+    past: [2, 2, 2, 2, 4]
+    base: '{"cpu_reduction":{"services":["table"],"rollout":"canary-region"},"verbose_audit":false}'
+    harmful: {find: '"services":["table"],"rollout":"canary-region"', put: '"services":["table","blob"],"rollout":"all"'}
+    harmless:
+      - {find: '"verbose_audit":false', put: '"verbose_audit":true'}
+      - {find: 'canary-region', put: 'canary-region-2'}
+
+  - key: discovery/consul
+    about: Settings of the service discovery cluster that every service depends on.
+    from: Roblox, 28 October 2021
+    format: yaml
+    consumers: {consul: 1, nomad: 1, vault: 1, game-services: 1}
+    share: 0.9
+    schema: true
+    checks: true
+    days: 200
+    past: [1, 2, 2, 1, 2]
+    base: "server: true\nuse_streaming_backend: false\nraft_snapshot_threshold: 16384\nlog_level: info\n"
+    harmful: {find: 'use_streaming_backend: false', put: 'use_streaming_backend: true'}
+    harmless:
+      - {find: 'log_level: info', put: 'log_level: warn'}
+      - {find: 'raft_snapshot_threshold: 16384', put: 'raft_snapshot_threshold: 20000'}
+
+  - key: trading/router-flags
+    about: Flags of the order router. Bit 8 used to select the retired test algorithm Power Peg.
+    from: Knight Capital, 1 August 2012
+    consumers: {order-router: 1}
+    share: 0.2
+    days: 300
+    past: [1, 2, 2, 2, 2]
+    base: '{"flags":{"bit_7_retail":true,"bit_8":false},"max_order":5000}'
+    harmful: {find: '"bit_8":false', put: '"bit_8":true'}
+    harmless:
+      - {find: '"max_order":5000', put: '"max_order":4000'}
+      - {find: '"bit_7_retail":true', put: '"bit_7_retail":false'}
+
+  - key: platform/route-reflectors
+    about: Selects the nodes that share network routes with the rest of the cluster, for Kubernetes 1.24.
+    from: Reddit, 14 March 2023
+    format: yaml
+    consumers: {calico: 1, kubelet: 1}
+    share: 0.5
+    days: 700
+    past: [2, 1, 2, 2, 2]
+    base: "peers:\n  nodeSelector: has(node-role.kubernetes.io/control-plane)\n  asNumber: 64512\nmtu: 1440\n"
+    harmful: {find: 'has(node-role.kubernetes.io/control-plane)', put: 'has(node-role.kubernetes.io/master)'}
+    harmless:
+      - {find: 'mtu: 1440', put: 'mtu: 1400'}
+      - {find: 'asNumber: 64512', put: 'asNumber: 64513'}
+
+  - key: network/lb-backends
+    about: Load balancer configuration, assembled by a pipeline from customer projects.
+    from: Google Cloud Load Balancing, 16 November 2021
+    source: machine
+    consumers: {load-balancer: 1, app-platform: 1}
+    share: 1.0
+    schema: true
+    checks: true
+    days: 0.2
+    past: [5, 5, 10, 5, 15, 5, 5]
+    base: '{"backends":[{"host":"shop.example.com","pool":"p-1"},{"host":"api.example.com","pool":"p-2"}],"complete":true}'
+    harmful: {find: '"backends":[{"host":"shop.example.com","pool":"p-1"},{"host":"api.example.com","pool":"p-2"}],"complete":true', put: '"backends":[],"complete":false'}
+    harmless:
+      - {find: '"pool":"p-2"', put: '"pool":"p-9"'}
+      - {find: '{"host":"api.example.com"', put: '{"host":"blog.example.com","pool":"p-3"},{"host":"api.example.com"'}
+
+  # Ordinary keys.
+  - key: web/banner
+    about: Text of the banner on the marketing site.
+    consumers: {marketing-site: 3}
+    share: 0.05
+    days: 8
+    past: [1, 2, 2, 2, 2]
+    base: '{"text":"Winter sale","link":"/sale"}'
+    harmless: [{find: 'Winter sale', put: 'Spring sale'}, {find: '/sale', put: '/spring'}]
+  - key: search/synonyms
+    about: Synonyms used by product search.
+    consumers: {search: 2}
+    share: 0.1
+    schema: true
+    checks: true
+    days: 12
+    past: [2, 1, 1, 3, 2, 4]
+    base: '{"synonyms":[["sofa","couch"],["tv","television"]]}'
+    harmless: [{find: '["tv","television"]', put: '["tv","television","telly"]'}, {find: '["sofa","couch"]', put: '["sofa","couch"],["bike","bicycle"]'}]
+  - key: mail/templates
+    about: Subject lines of transactional mail.
+    consumers: {mailer: 2}
+    share: 0.05
+    days: 60
+    past: [2, 2, 2, 2, 2]
+    base: '{"welcome":"Welcome aboard","receipt":"Your receipt"}'
+    harmless: [{find: 'Welcome aboard', put: 'Welcome'}, {find: 'Your receipt', put: 'Receipt for your order'}]
+  - key: checkout/payment-methods
+    about: Payment methods shown at checkout per country.
+    consumers: {checkout: 1, admin: 3}
+    share: 0.15
+    schema: true
+    checks: true
+    days: 20
+    past: [1, 1, 2, 1, 1, 2]
+    base: '{"de":["card","sepa"],"nl":["card","ideal"]}'
+    harmless: [{find: '"nl":["card","ideal"]', put: '"nl":["ideal","card"]'}, {find: '"sepa"]', put: '"sepa","paypal"]'}]
+  - key: checkout/tax-rates
+    about: Tax rates per country.
+    consumers: {checkout: 1, invoicing: 2}
+    share: 0.15
+    schema: true
+    days: 180
+    past: [2, 2, 2, 2, 2]
+    base: '{"de":0.19,"fr":0.20,"fi":0.24}'
+    harmless: [{find: '"fi":0.24', put: '"fi":0.255'}, {find: '"fr":0.20', put: '"fr":0.20,"ee":0.22'}]
+  - key: api/rate-limits
+    about: Requests per minute for each API plan.
+    consumers: {api-gateway: 1}
+    share: 0.3
+    schema: true
+    checks: true
+    days: 15
+    past: [2, 2, 2, 2, 4, 2]
+    base: '{"free":60,"team":600,"business":6000}'
+    harmless: [{find: '"team":600,', put: '"team":900,'}, {find: '"business":6000', put: '"business":8000'}]
+  - key: api/cors-origins
+    about: Origins that may call the API from a browser.
+    consumers: {api-gateway: 1}
+    share: 0.3
+    checks: true
+    days: 95
+    past: [1, 1, 2, 1, 1]
+    base: '{"origins":["https://app.example.com","https://admin.example.com"]}'
+    harmless: [{find: '"https://admin.example.com"]', put: '"https://admin.example.com","https://docs.example.com"]'}, {find: 'https://admin.example.com', put: 'https://manage.example.com'}]
+  - key: ops/log-levels
+    about: Log level per service.
+    format: yaml
+    consumers: {logger: 3}
+    share: 0.9
+    schema: true
+    days: 2
+    past: [2, 2, 2, 2, 2, 2]
+    base: "search: info\ncheckout: info\nmailer: warn\n"
+    harmless: [{find: 'search: info', put: 'search: debug'}, {find: 'mailer: warn', put: 'mailer: info'}]
+  - key: ops/alert-routes
+    about: Which team is paged for which service.
+    format: yaml
+    consumers: {alert-manager: 2}
+    share: 0.02
+    days: 33
+    past: [2, 1, 2, 2, 1]
+    base: "search: team-discovery\ncheckout: team-payments\n"
+    harmless: [{find: 'team-discovery', put: 'team-search'}, {find: 'checkout: team-payments', put: "checkout: team-payments\nmailer: team-growth"}]
+  - key: web/feature-flags
+    about: Flags of the web application.
+    consumers: {web: 1, mobile-api: 1}
+    share: 0.35
+    schema: true
+    checks: true
+    days: 1
+    past: [2, 1, 2, 2, 4, 2, 3]
+    base: '{"new_nav":10,"dark_mode":100,"fast_cart":0}'
+    harmless: [{find: '"new_nav":10,', put: '"new_nav":25,'}, {find: '"fast_cart":0', put: '"fast_cart":1'}]
+  - key: web/csp
+    about: Content security policy of the web application.
+    format: text
+    consumers: {web: 1}
+    share: 0.35
+    days: 110
+    past: [1, 2, 2, 2, 2]
+    base: "default-src 'self'\nimg-src 'self' https://img.example.com\n"
+    harmless: [{find: 'https://img.example.com', put: 'https://img.example.com https://cdn.example.com'}, {find: "default-src 'self'", put: "default-src 'self'\nframe-ancestors 'none'"}]
+  - key: data/etl-schedule
+    about: Start times of nightly jobs.
+    format: yaml
+    consumers: {etl: 3}
+    share: 0.03
+    schema: true
+    days: 50
+    past: [2, 2, 2, 2, 2]
+    base: "orders: '02:00'\nevents: '03:30'\n"
+    harmless: [{find: '02:00', put: '02:30'}, {find: '03:30', put: '04:00'}]
+  - key: ml/ranking-weights
+    about: Weights of the ranking model, written by a nightly job.
+    source: machine
+    consumers: {ranking: 2}
+    share: 0.1
+    schema: true
+    checks: true
+    days: 1
+    past: [6, 4, 6, 6, 2, 6]
+    base: '{"recency":0.31,"clicks":0.52,"price":0.17}'
+    harmless: [{find: '"recency":0.31,"clicks":0.52', put: '"recency":0.29,"clicks":0.54'}, {find: '0.17', put: '0.18'}]
+  - key: edge/geo-redirects
+    about: Country to site redirects at the edge.
+    consumers: {edge-proxy: 1}
+    share: 1.0
+    schema: true
+    checks: true
+    days: 45
+    past: [1, 2, 1, 2, 2]
+    base: '{"de":"https://de.example.com","fr":"https://fr.example.com"}'
+    harmless: [{find: '"fr":', put: '"es":"https://es.example.com","fr":'}, {find: 'https://fr.example.com', put: 'https://www.example.com/fr'}]
+  - key: edge/cache-ttl
+    about: Cache lifetime per content type, in seconds.
+    consumers: {edge-proxy: 1}
+    share: 1.0
+    schema: true
+    checks: true
+    days: 30
+    past: [2, 2, 2, 4, 2]
+    base: '{"image":86400,"html":60,"json":0}'
+    harmless: [{find: '"image":86400', put: '"image":172800'}, {find: '"html":60', put: '"html":90'}]
+  - key: edge/blocked-agents
+    about: User agents that are refused at the edge.
+    source: machine
+    consumers: {edge-proxy: 1}
+    share: 1.0
+    checks: true
+    days: 0.3
+    past: [1, 2, 1, 3, 1, 2]
+    base: '{"agents":["badbot/1.0","scraper-x"]}'
+    harmless: [{find: '"scraper-x"]', put: '"scraper-x","leech/2"]'}, {find: '"badbot/1.0",', put: ''}]
+  - key: support/hours
+    about: Opening hours shown in the help centre.
+    consumers: {help-centre: 3}
+    share: 0.02
+    days: 240
+    past: [2, 2, 2]
+    base: '{"weekday":"09-18","saturday":"10-14"}'
+    harmless: [{find: '10-14', put: '10-16'}, {find: '09-18', put: '08-18'}]
+  - key: mobile/min-version
+    about: Oldest app version that may still sign in.
+    consumers: {mobile-api: 1}
+    share: 0.2
+    schema: true
+    days: 70
+    past: [2, 2, 2, 2, 2]
+    base: '{"ios":"7.2.0","android":"7.1.0"}'
+    harmless: [{find: '7.1.0', put: '7.2.0'}, {find: '"ios":"7.2.0"', put: '"ios":"7.3.0"'}]
+  - key: queue/worker-pools
+    about: Workers per queue.
+    format: yaml
+    consumers: {worker: 2}
+    share: 0.25
+    schema: true
+    checks: true
+    days: 18
+    past: [2, 2, 2, 2, 2, 4]
+    base: "mail: 4\nthumbnails: 12\nexports: 2\n"
+    harmless: [{find: 'thumbnails: 12', put: 'thumbnails: 16'}, {find: 'exports: 2', put: 'exports: 3'}]
+  - key: db/pool-sizes
+    about: Database connections per service instance.
+    format: yaml
+    consumers: {web: 1, worker: 2, checkout: 1}
+    share: 0.6
+    schema: true
+    checks: true
+    days: 130
+    past: [2, 2, 2, 2, 2]
+    base: "web: 20\nworker: 10\ncheckout: 15\n"
+    harmless: [{find: 'web: 20', put: 'web: 18'}, {find: 'worker: 10', put: 'worker: 12'}]

@@ -1,0 +1,19 @@
+{
+  "rollouts": 60,
+  "completed": 55,
+  "false_alarms": 5,
+  "states": {
+    "COMPLETED": 55,
+    "ROLLED_BACK": 5
+  },
+  "reasons": [
+    "judge: error-rate in proxy_version=v2: canary 0.67%, control 0.09%",
+    "judge: error-rate in proxy_version=v2: canary 0.67%, control 0.05%",
+    "judge: error-rate in proxy_version=v1: canary 1.00%, control 0.03%",
+    "judge: error-rate in proxy_version=v2: canary 0.67%, control 0.04%",
+    "judge: error-rate in proxy_version=v2: canary 0.80%, control 0.08%"
+  ],
+  "evaluations": 2391,
+  "single_failing_evaluations": 15,
+  "measured_unix": 1798141655
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "retry": "fixed 1s",
+    "servers": 2000,
+    "datastore_capacity_per_second": 200,
+    "peak_reads_per_100ms": 2000,
+    "reads_total": 99441,
+    "all_up_seconds": 95.111760657
+  },
+  {
+    "retry": "full jitter",
+    "servers": 2000,
+    "datastore_capacity_per_second": 200,
+    "peak_reads_per_100ms": 2199,
+    "reads_total": 8507,
+    "all_up_seconds": 32.70474163
+  }
+]

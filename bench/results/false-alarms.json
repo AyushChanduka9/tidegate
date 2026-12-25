@@ -1,0 +1,15 @@
+{
+  "rollouts": 120,
+  "completed": 119,
+  "false_alarms": 1,
+  "states": {
+    "COMPLETED": 119,
+    "ROLLED_BACK": 1
+  },
+  "reasons": [
+    "judge: error-rate in proxy_version=v2: canary 0.50%, control 0.00%"
+  ],
+  "evaluations": 3743,
+  "single_failing_evaluations": 2,
+  "measured_unix": 1798144054
+}

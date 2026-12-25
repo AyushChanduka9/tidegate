@@ -1,0 +1,12 @@
+version: v2
+modules:
+  - path: proto
+lint:
+  use: [STANDARD]
+  except:
+    # Connect is a bidirectional stream of unions, and four rollout actions share one shape.
+    - RPC_REQUEST_STANDARD_NAME
+    - RPC_RESPONSE_STANDARD_NAME
+    - RPC_REQUEST_RESPONSE_UNIQUE
+breaking:
+  use: [FILE]

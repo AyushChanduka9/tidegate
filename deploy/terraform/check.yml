@@ -1,0 +1,7 @@
+# Runs Terraform's offline checks without installing it: make tf-check
+name: tidegate-tf
+services:
+  terraform:
+    image: hashicorp/terraform:1.17.3
+    working_dir: /tf
+    volumes: [.:/tf]

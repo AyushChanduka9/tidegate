@@ -1,0 +1,157 @@
+syntax = "proto3";
+package tidegate.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "tidegate/gen/tidegate/v1;tidegatev1";
+
+// AdminService serves people, CI and the dashboard. Every call needs a bearer token.
+service AdminService {
+  rpc PutKey(PutKeyRequest) returns (PutKeyResponse);
+  rpc ListKeys(ListKeysRequest) returns (ListKeysResponse);
+  rpc GetKey(GetKeyRequest) returns (GetKeyResponse);
+  rpc Publish(PublishRequest) returns (PublishResponse);
+  // SetFirstVersion gives a brand-new key its first stable version. There is no
+  // older version to compare with or return to, so a person has to decide.
+  rpc SetFirstVersion(SetFirstVersionRequest) returns (SetFirstVersionResponse);
+  rpc GetContent(GetContentRequest) returns (GetContentResponse);
+
+  rpc GetRollout(GetRolloutRequest) returns (GetRolloutResponse);
+  rpc ListRollouts(ListRolloutsRequest) returns (ListRolloutsResponse);
+  rpc Approve(RolloutActionRequest) returns (RolloutActionResponse);
+  rpc Pause(RolloutActionRequest) returns (RolloutActionResponse);
+  rpc Resume(RolloutActionRequest) returns (RolloutActionResponse);
+  rpc Abort(RolloutActionRequest) returns (RolloutActionResponse);
+
+  rpc Unfreeze(UnfreezeRequest) returns (UnfreezeResponse);
+  rpc ReleaseQuarantine(ReleaseQuarantineRequest) returns (ReleaseQuarantineResponse);
+
+  rpc ListInstances(ListInstancesRequest) returns (ListInstancesResponse);
+  rpc WatchEvents(WatchEventsRequest) returns (stream Event);
+}
+
+message PutKeyRequest { string definition_yaml = 1; }
+message PutKeyResponse { string env = 1; string key = 2; }
+
+message ListKeysRequest { string env = 1; }
+message KeySummary {
+  string env = 1;
+  string key = 2;
+  string source = 3;
+  string owner = 4;
+  string stable_digest = 5;
+  string frozen_reason = 6;
+  // Recent finished rollouts, oldest first. S = completed, F = rejected or rolled back.
+  string outcomes = 7;
+  int64 active_rollout_id = 8;
+}
+message ListKeysResponse { repeated KeySummary keys = 1; }
+
+message GetKeyRequest { string env = 1; string key = 2; }
+message Version {
+  string digest = 1;
+  int64 size_bytes = 2;
+  string published_by = 3;
+  bool quarantined = 4;
+  google.protobuf.Timestamp created_at = 5;
+}
+message GetKeyResponse {
+  KeySummary summary = 1;
+  string definition_json = 2;
+  repeated Version versions = 3;
+}
+
+message PublishRequest {
+  string env = 1;
+  string key = 2;
+  bytes content = 3;
+  // Set to ask for the emergency profile. Still needs a second person to approve.
+  string emergency_reason = 4;
+}
+message PublishResponse {
+  enum Outcome {
+    OUTCOME_UNSPECIFIED = 0;
+    OUTCOME_QUEUED = 1;
+    OUTCOME_UNCHANGED = 2;
+    OUTCOME_KEY_FROZEN = 3;   // recorded, not rolled out
+    OUTCOME_QUARANTINED = 4;  // this digest was rolled back before
+    OUTCOME_NEEDS_FIRST_VERSION = 5;
+  }
+  string digest = 1;
+  Outcome outcome = 2;
+  int64 rollout_id = 3;
+  string message = 4;
+}
+
+message SetFirstVersionRequest { string env = 1; string key = 2; string digest = 3; }
+message SetFirstVersionResponse {}
+
+message GetContentRequest { string env = 1; string key = 2; string digest = 3; }
+message GetContentResponse { bytes content = 1; }
+
+message Rollout {
+  int64 id = 1;
+  string env = 2;
+  string key = 3;
+  string from_digest = 4;
+  string to_digest = 5;
+  string state = 6;
+  string profile = 7;
+  int32 current_wave = 8;
+  int32 waves = 9;
+  string wave_phase = 10;
+  string reason = 11;
+  string published_by = 12;
+  string risk_json = 13;
+  google.protobuf.Timestamp created_at = 14;
+  google.protobuf.Timestamp phase_started = 15;
+  google.protobuf.Timestamp finished_at = 16;
+  int64 bake_ms = 17;
+}
+message Target {
+  string instance_id = 1;
+  string stratum = 2;
+  int32 wave = 3;
+  string status = 4;
+  string reason = 5;
+}
+message GetRolloutRequest { int64 id = 1; }
+message GetRolloutResponse {
+  Rollout rollout = 1;
+  repeated Target targets = 2;
+  repeated Event events = 3;
+  string diff = 4;
+}
+message ListRolloutsRequest { string env = 1; string key = 2; int32 limit = 3; }
+message ListRolloutsResponse { repeated Rollout rollouts = 1; }
+
+message RolloutActionRequest { int64 id = 1; string reason = 2; }
+message RolloutActionResponse { string state = 1; }
+
+message UnfreezeRequest { string env = 1; string key = 2; string reason = 3; }
+message UnfreezeResponse {}
+message ReleaseQuarantineRequest { string env = 1; string key = 2; string digest = 3; string reason = 4; }
+message ReleaseQuarantineResponse {}
+
+message ListInstancesRequest { string env = 1; string key = 2; }
+message Instance {
+  string id = 1;
+  map<string, string> labels = 2;
+  bool online = 3;
+  string assigned_digest = 4;
+  // Set while a rollout of the requested key is active.
+  string target_status = 5;
+  int32 wave = 6;
+  string stratum = 7;
+}
+message ListInstancesResponse { repeated Instance instances = 1; }
+
+message WatchEventsRequest { string env = 1; string key = 2; int64 after_id = 3; }
+message Event {
+  int64 id = 1;
+  int64 rollout_id = 2;
+  string actor = 3;
+  string kind = 4;
+  string data_json = 5;
+  google.protobuf.Timestamp created_at = 6;
+}

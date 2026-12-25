@@ -1,0 +1,31 @@
+# tg key apply -f key.yaml
+key: search/synonyms
+env: prod
+owner: discovery-team
+description: Synonyms used by product search.
+format: json
+source: human            # "machine" for generated files: enables the breaker
+selector: {role: search} # agents whose labels match receive the key
+strata: [search_version] # wave 1 holds one server of every version
+consumers:
+  - {service: search, tier: 2}
+guards:
+  schema: synonyms.schema.json
+  max_bytes: 262144
+  max_growth_ratio: 1.5
+  max_items: {path: "$.synonyms", limit: 5000}
+plan: {profile: auto}    # or a fixed one, which the risk score can only raise
+checks:
+  - name: error-rate
+    type: ratio
+    bad: http_requests_total{code=~"5.."}
+    total: http_requests_total
+    min_requests: 500
+    max_abs_increase: 0.005
+    alpha: 0.01
+  - name: p99-latency
+    type: quantile
+    histogram: http_request_duration_seconds
+    quantile: 0.99
+    max_ratio: 1.3
+    min_requests: 500

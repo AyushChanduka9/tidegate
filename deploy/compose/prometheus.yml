@@ -1,0 +1,14 @@
+global:
+  scrape_interval: 1s
+  scrape_timeout: 900ms
+scrape_configs:
+  # The simulator already sets tg_instance on every series. Real applications
+  # get the label from relabeling, see docs/operations.md.
+  - job_name: apps
+    honor_labels: true
+    static_configs:
+      - targets: ["sim:9100"]
+  - job_name: tidegated
+    scrape_interval: 5s
+    static_configs:
+      - targets: ["tidegated-a:8080", "tidegated-b:8080"]

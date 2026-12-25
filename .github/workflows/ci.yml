@@ -1,0 +1,68 @@
+name: ci
+on:
+  push: {branches: [main]}
+  pull_request:
+permissions: {contents: read}
+concurrency: {group: "ci-${{ github.ref }}", cancel-in-progress: true}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: {POSTGRES_USER: tidegate, POSTGRES_PASSWORD: tidegate, POSTGRES_DB: tidegate}
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U tidegate -h 127.0.0.1" --health-interval 2s --health-retries 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with: {go-version-file: go.mod}
+      - name: Format
+        run: test -z "$(gofmt -l cmd internal sim sdk web migrations | tee /dev/stderr)"
+      - run: go vet ./...
+      - uses: golangci/golangci-lint-action@v10
+        with: {version: v2.16.0}
+      - name: Unit, property, crash and database tests
+        run: go test -race ./...
+        env: {TIDEGATE_TEST_DSN: "postgres://tidegate:tidegate@localhost:5432/tidegate"}
+      - name: 20,000 random rollout histories
+        run: go test ./sim/dst -count=1 -dst.seeds 20000
+
+  generated:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with: {go-version-file: go.mod}
+      - run: sh scripts/proto.sh
+      - name: gen/ matches proto/
+        run: git diff --exit-code gen
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: {node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json}
+      - run: npm ci
+        working-directory: web
+      - run: npm run build
+        working-directory: web
+
+  # The outage where a valid change breaks only the old proxy version, against
+  # the real control plane, Postgres and Prometheus.
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose -f deploy/compose/compose.yml build bench
+      - run: docker compose -f deploy/compose/compose.yml run --rm --use-aliases bench replay killswitch --mode full --check --fleet 20
+
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: make tf-check

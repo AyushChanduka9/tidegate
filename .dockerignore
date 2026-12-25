@@ -1,0 +1,10 @@
+.git
+bin
+dev
+tmp
+**/node_modules
+web/dist/*
+!web/dist/.gitkeep
+bench
+deploy/terraform
+**/*.pem

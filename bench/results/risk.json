@@ -1,0 +1,533 @@
+{
+  "cases": 100,
+  "harmful": 20,
+  "plain": {
+    "harmful_in_riskiest_20_percent": 9,
+    "harmful_above_harmless_on_same_key": 0.6,
+    "harmful_above_harmless_overall": 0.7746875
+  },
+  "review_errors": 0,
+  "measured_unix": 1798145499,
+  "rows": [
+    {
+      "key": "edge/bot-features",
+      "harmful": true,
+      "modelled_on": "Cloudflare, 18 November 2025",
+      "plain_score": 74
+    },
+    {
+      "key": "edge/bot-features",
+      "harmful": false,
+      "plain_score": 59
+    },
+    {
+      "key": "edge/bot-features",
+      "harmful": false,
+      "plain_score": 59
+    },
+    {
+      "key": "edge/waf-overrides",
+      "harmful": true,
+      "modelled_on": "Cloudflare, 5 December 2025",
+      "plain_score": 57
+    },
+    {
+      "key": "edge/waf-overrides",
+      "harmful": false,
+      "plain_score": 57
+    },
+    {
+      "key": "edge/waf-overrides",
+      "harmful": false,
+      "plain_score": 57
+    },
+    {
+      "key": "control/quota-policies",
+      "harmful": true,
+      "modelled_on": "Google Cloud, 12 June 2025",
+      "plain_score": 61
+    },
+    {
+      "key": "control/quota-policies",
+      "harmful": false,
+      "plain_score": 61
+    },
+    {
+      "key": "control/quota-policies",
+      "harmful": false,
+      "plain_score": 61
+    },
+    {
+      "key": "edge/waf-managed-rules",
+      "harmful": true,
+      "modelled_on": "Cloudflare, 2 July 2019",
+      "plain_score": 57
+    },
+    {
+      "key": "edge/waf-managed-rules",
+      "harmful": false,
+      "plain_score": 57
+    },
+    {
+      "key": "edge/waf-managed-rules",
+      "harmful": false,
+      "plain_score": 57
+    },
+    {
+      "key": "endpoint/detection-channel",
+      "harmful": true,
+      "modelled_on": "CrowdStrike, 19 July 2024",
+      "plain_score": 57
+    },
+    {
+      "key": "endpoint/detection-channel",
+      "harmful": false,
+      "plain_score": 57
+    },
+    {
+      "key": "endpoint/detection-channel",
+      "harmful": false,
+      "plain_score": 57
+    },
+    {
+      "key": "network/backbone-drains",
+      "harmful": true,
+      "modelled_on": "Facebook, 4 October 2021",
+      "plain_score": 61
+    },
+    {
+      "key": "network/backbone-drains",
+      "harmful": false,
+      "plain_score": 61
+    },
+    {
+      "key": "network/backbone-drains",
+      "harmful": false,
+      "plain_score": 61
+    },
+    {
+      "key": "cdn/tenant-routes",
+      "harmful": true,
+      "modelled_on": "Azure Front Door, 29 October 2025",
+      "plain_score": 49
+    },
+    {
+      "key": "cdn/tenant-routes",
+      "harmful": false,
+      "plain_score": 49
+    },
+    {
+      "key": "cdn/tenant-routes",
+      "harmful": false,
+      "plain_score": 49
+    },
+    {
+      "key": "storage/index-maintenance",
+      "harmful": true,
+      "modelled_on": "Amazon S3, 28 February 2017",
+      "plain_score": 52
+    },
+    {
+      "key": "storage/index-maintenance",
+      "harmful": false,
+      "plain_score": 52
+    },
+    {
+      "key": "storage/index-maintenance",
+      "harmful": false,
+      "plain_score": 52
+    },
+    {
+      "key": "network/maintenance-events",
+      "harmful": true,
+      "modelled_on": "Google Cloud, 2 June 2019",
+      "plain_score": 63
+    },
+    {
+      "key": "network/maintenance-events",
+      "harmful": false,
+      "plain_score": 63
+    },
+    {
+      "key": "network/maintenance-events",
+      "harmful": false,
+      "plain_score": 63
+    },
+    {
+      "key": "cdn/customer-settings",
+      "harmful": true,
+      "modelled_on": "Fastly, 8 June 2021",
+      "plain_score": 62
+    },
+    {
+      "key": "cdn/customer-settings",
+      "harmful": false,
+      "plain_score": 47
+    },
+    {
+      "key": "cdn/customer-settings",
+      "harmful": false,
+      "plain_score": 47
+    },
+    {
+      "key": "identity/signing-keys",
+      "harmful": true,
+      "modelled_on": "Azure Active Directory, 15 March 2021",
+      "plain_score": 61
+    },
+    {
+      "key": "identity/signing-keys",
+      "harmful": false,
+      "plain_score": 61
+    },
+    {
+      "key": "identity/signing-keys",
+      "harmful": false,
+      "plain_score": 61
+    },
+    {
+      "key": "network/bgp-policy",
+      "harmful": true,
+      "modelled_on": "Cloudflare, 21 June 2022",
+      "plain_score": 57
+    },
+    {
+      "key": "network/bgp-policy",
+      "harmful": false,
+      "plain_score": 57
+    },
+    {
+      "key": "network/bgp-policy",
+      "harmful": false,
+      "plain_score": 57
+    },
+    {
+      "key": "network/service-topology",
+      "harmful": true,
+      "modelled_on": "Cloudflare, 14 July 2025",
+      "plain_score": 74
+    },
+    {
+      "key": "network/service-topology",
+      "harmful": false,
+      "plain_score": 59
+    },
+    {
+      "key": "network/service-topology",
+      "harmful": false,
+      "plain_score": 59
+    },
+    {
+      "key": "dns/root-zone",
+      "harmful": true,
+      "modelled_on": "Cloudflare, 4 October 2023",
+      "plain_score": 67
+    },
+    {
+      "key": "dns/root-zone",
+      "harmful": false,
+      "plain_score": 67
+    },
+    {
+      "key": "dns/root-zone",
+      "harmful": false,
+      "plain_score": 67
+    },
+    {
+      "key": "network/ip-blocks",
+      "harmful": true,
+      "modelled_on": "Google Compute Engine, 11 April 2016",
+      "plain_score": 72
+    },
+    {
+      "key": "network/ip-blocks",
+      "harmful": false,
+      "plain_score": 72
+    },
+    {
+      "key": "network/ip-blocks",
+      "harmful": false,
+      "plain_score": 72
+    },
+    {
+      "key": "storage/frontend-flags",
+      "harmful": true,
+      "modelled_on": "Azure Storage, 18 November 2014",
+      "plain_score": 72
+    },
+    {
+      "key": "storage/frontend-flags",
+      "harmful": false,
+      "plain_score": 57
+    },
+    {
+      "key": "storage/frontend-flags",
+      "harmful": false,
+      "plain_score": 57
+    },
+    {
+      "key": "discovery/consul",
+      "harmful": true,
+      "modelled_on": "Roblox, 28 October 2021",
+      "plain_score": 56
+    },
+    {
+      "key": "discovery/consul",
+      "harmful": false,
+      "plain_score": 56
+    },
+    {
+      "key": "discovery/consul",
+      "harmful": false,
+      "plain_score": 56
+    },
+    {
+      "key": "trading/router-flags",
+      "harmful": true,
+      "modelled_on": "Knight Capital, 1 August 2012",
+      "plain_score": 56
+    },
+    {
+      "key": "trading/router-flags",
+      "harmful": false,
+      "plain_score": 56
+    },
+    {
+      "key": "trading/router-flags",
+      "harmful": false,
+      "plain_score": 56
+    },
+    {
+      "key": "platform/route-reflectors",
+      "harmful": true,
+      "modelled_on": "Reddit, 14 March 2023",
+      "plain_score": 64
+    },
+    {
+      "key": "platform/route-reflectors",
+      "harmful": false,
+      "plain_score": 64
+    },
+    {
+      "key": "platform/route-reflectors",
+      "harmful": false,
+      "plain_score": 64
+    },
+    {
+      "key": "network/lb-backends",
+      "harmful": true,
+      "modelled_on": "Google Cloud Load Balancing, 16 November 2021",
+      "plain_score": 49
+    },
+    {
+      "key": "network/lb-backends",
+      "harmful": false,
+      "plain_score": 49
+    },
+    {
+      "key": "network/lb-backends",
+      "harmful": false,
+      "plain_score": 49
+    },
+    {
+      "key": "web/banner",
+      "harmful": false,
+      "plain_score": 23
+    },
+    {
+      "key": "web/banner",
+      "harmful": false,
+      "plain_score": 23
+    },
+    {
+      "key": "search/synonyms",
+      "harmful": false,
+      "plain_score": 14
+    },
+    {
+      "key": "search/synonyms",
+      "harmful": false,
+      "plain_score": 14
+    },
+    {
+      "key": "mail/templates",
+      "harmful": false,
+      "plain_score": 33
+    },
+    {
+      "key": "mail/templates",
+      "harmful": false,
+      "plain_score": 33
+    },
+    {
+      "key": "checkout/payment-methods",
+      "harmful": false,
+      "plain_score": 47
+    },
+    {
+      "key": "checkout/payment-methods",
+      "harmful": false,
+      "plain_score": 47
+    },
+    {
+      "key": "checkout/tax-rates",
+      "harmful": false,
+      "plain_score": 47
+    },
+    {
+      "key": "checkout/tax-rates",
+      "harmful": false,
+      "plain_score": 47
+    },
+    {
+      "key": "api/rate-limits",
+      "harmful": false,
+      "plain_score": 33
+    },
+    {
+      "key": "api/rate-limits",
+      "harmful": false,
+      "plain_score": 33
+    },
+    {
+      "key": "api/cors-origins",
+      "harmful": false,
+      "plain_score": 63
+    },
+    {
+      "key": "api/cors-origins",
+      "harmful": false,
+      "plain_score": 48
+    },
+    {
+      "key": "ops/log-levels",
+      "harmful": false,
+      "plain_score": 30
+    },
+    {
+      "key": "ops/log-levels",
+      "harmful": false,
+      "plain_score": 30
+    },
+    {
+      "key": "ops/alert-routes",
+      "harmful": false,
+      "plain_score": 32
+    },
+    {
+      "key": "ops/alert-routes",
+      "harmful": false,
+      "plain_score": 32
+    },
+    {
+      "key": "web/feature-flags",
+      "harmful": false,
+      "plain_score": 36
+    },
+    {
+      "key": "web/feature-flags",
+      "harmful": false,
+      "plain_score": 36
+    },
+    {
+      "key": "web/csp",
+      "harmful": false,
+      "plain_score": 59
+    },
+    {
+      "key": "web/csp",
+      "harmful": false,
+      "plain_score": 59
+    },
+    {
+      "key": "data/etl-schedule",
+      "harmful": false,
+      "plain_score": 13
+    },
+    {
+      "key": "data/etl-schedule",
+      "harmful": false,
+      "plain_score": 13
+    },
+    {
+      "key": "ml/ranking-weights",
+      "harmful": false,
+      "plain_score": 14
+    },
+    {
+      "key": "ml/ranking-weights",
+      "harmful": false,
+      "plain_score": 14
+    },
+    {
+      "key": "edge/geo-redirects",
+      "harmful": false,
+      "plain_score": 47
+    },
+    {
+      "key": "edge/geo-redirects",
+      "harmful": false,
+      "plain_score": 47
+    },
+    {
+      "key": "edge/cache-ttl",
+      "harmful": false,
+      "plain_score": 47
+    },
+    {
+      "key": "edge/cache-ttl",
+      "harmful": false,
+      "plain_score": 47
+    },
+    {
+      "key": "edge/blocked-agents",
+      "harmful": false,
+      "plain_score": 57
+    },
+    {
+      "key": "edge/blocked-agents",
+      "harmful": false,
+      "plain_score": 57
+    },
+    {
+      "key": "support/hours",
+      "harmful": false,
+      "plain_score": 27
+    },
+    {
+      "key": "support/hours",
+      "harmful": false,
+      "plain_score": 27
+    },
+    {
+      "key": "mobile/min-version",
+      "harmful": false,
+      "plain_score": 41
+    },
+    {
+      "key": "mobile/min-version",
+      "harmful": false,
+      "plain_score": 41
+    },
+    {
+      "key": "queue/worker-pools",
+      "harmful": false,
+      "plain_score": 17
+    },
+    {
+      "key": "queue/worker-pools",
+      "harmful": false,
+      "plain_score": 17
+    },
+    {
+      "key": "db/pool-sizes",
+      "harmful": false,
+      "plain_score": 48
+    },
+    {
+      "key": "db/pool-sizes",
+      "harmful": false,
+      "plain_score": 48
+    }
+  ]
+}

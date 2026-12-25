@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Prometheus stops during wave 1",
+    "expected": "the rollout pauses in wave 1, and completes after Prometheus is back and a person resumes it",
+    "observed": "PAUSED in wave 1 of 3 (inconclusive: error-rate in proxy_version=v1: metrics unavailable: Post \"http://127.0.0.1:43959/api/v1/query\": EOF); after resuming: COMPLETED",
+    "ok": true,
+    "seconds": 18.642189409,
+    "measured_unix": 1798145264
+  },
+  {
+    "name": "Postgres is gone for 20 s during wave 1",
+    "expected": "no server is declared lost, no wave is skipped or repeated, and the rollout completes",
+    "observed": "COMPLETED, 0 servers lost, every wave released exactly once: true",
+    "ok": true,
+    "seconds": 27.839054651,
+    "measured_unix": 1798145331
+  },
+  {
+    "name": "Every control plane replica dies while a bad config is on trial in wave 1",
+    "expected": "crashing servers go back by themselves; servers that answer wrongly without crashing wait for a replica, and then roll back",
+    "observed": "the crashing server was healthy again after 2.0 s with no control plane; 1 wrongly answering server stayed on the bad config until a replica was back; then ROLLED_BACK in wave 1, all healthy: true",
+    "ok": true,
+    "seconds": 1.997815443,
+    "measured_unix": 1798145368
+  }
+]

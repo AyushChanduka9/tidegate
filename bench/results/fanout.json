@@ -1,0 +1,26 @@
+{
+  "agents": 1000,
+  "p50_ms": 398.733,
+  "p99_ms": 488.878,
+  "max_ms": 489.886,
+  "first_connect_seconds": 7.36110548,
+  "measured_unix": 1798144541,
+  "reconnect": [
+    {
+      "backoff": "full jitter",
+      "all_back_seconds": 29.234662756,
+      "streams_rejected": 0,
+      "stream_attempts": 1000,
+      "attempts_per_agent": 1,
+      "api_p99_ms_during_storm": 7.444
+    },
+    {
+      "backoff": "fixed 1s",
+      "all_back_seconds": 7.431595624,
+      "streams_rejected": 2141,
+      "stream_attempts": 3141,
+      "attempts_per_agent": 3.141,
+      "api_p99_ms_during_storm": 87.599
+    }
+  ]
+}

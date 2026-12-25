@@ -1,0 +1,74 @@
+syntax = "proto3";
+package tidegate.v1;
+
+option go_package = "tidegate/gen/tidegate/v1;tidegatev1";
+
+// AgentService is served over mTLS only. The client certificate carries the
+// environment and instance ID, and the server rejects a Hello that disagrees.
+service AgentService {
+  // Long-lived. The agent sends hello, heartbeats and reports. The server sends assignments.
+  rpc Connect(stream AgentMessage) returns (stream ServerMessage);
+  rpc GetBlob(GetBlobRequest) returns (stream BlobChunk);
+}
+
+message AgentMessage {
+  oneof msg {
+    Hello hello = 1;
+    Heartbeat heartbeat = 2;
+    ApplyReport report = 3;
+  }
+}
+
+message ServerMessage {
+  oneof msg {
+    Assignment assignment = 1;
+    StableConfirmed stable = 2;
+  }
+}
+
+message Hello {
+  string instance_id = 1;
+  string env = 2;
+  map<string, string> labels = 3;
+}
+
+message Heartbeat {}
+
+message Assignment {
+  string key = 1;
+  string digest = 2;
+  int64 generation = 3;
+  // 0 when the assignment is plain convergence to the stable version.
+  int64 rollout_id = 4;
+  bytes signature = 5;
+  int32 trial_ms = 6;
+}
+
+// StableConfirmed tells the agent it may move its last known good pointer.
+message StableConfirmed {
+  string key = 1;
+  string digest = 2;
+}
+
+message ApplyReport {
+  enum Result {
+    RESULT_UNSPECIFIED = 0;
+    RESULT_APPLIED = 1;
+    RESULT_REVERTED = 2;
+    RESULT_REJECTED = 3; // bad digest or signature, nothing was applied
+  }
+  string key = 1;
+  string digest = 2;
+  int64 generation = 3;
+  Result result = 4;
+  string reason = 5;
+}
+
+message GetBlobRequest {
+  string key = 1;
+  string digest = 2;
+}
+
+message BlobChunk {
+  bytes data = 1;
+}

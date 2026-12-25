@@ -1,0 +1,34 @@
+# Started by hand. Credentials come from OIDC; no AWS key is stored.
+# Repository variables: AWS_DEPLOY_ROLE, AWS_REGION, IMAGE_REPOSITORY, ARTIFACT_BUCKET
+# (all of them are outputs of deploy/terraform).
+name: deploy
+on: workflow_dispatch
+permissions: {contents: read, id-token: write}
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04-arm # the fleet and Fargate tasks are arm64
+    steps:
+      - uses: actions/checkout@v7
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Build and push the control plane
+        env: {REPOSITORY: "${{ vars.IMAGE_REPOSITORY }}"}
+        run: |
+          aws ecr get-login-password | docker login --username AWS --password-stdin "${REPOSITORY%%/*}"
+          docker build --target tidegated -t "$REPOSITORY:main" -t "$REPOSITORY:$GITHUB_SHA" .
+          docker push --all-tags "$REPOSITORY"
+      - name: Upload the binaries for fleet servers
+        env: {BUCKET: "${{ vars.ARTIFACT_BUCKET }}"}
+        run: |
+          docker build --target tools -t tools .
+          id=$(docker create tools)
+          mkdir -p out
+          docker cp "$id:/usr/local/bin/tidegate-agent" out/
+          docker cp "$id:/usr/local/bin/tidegate-sim" out/
+          aws s3 cp out/ "s3://$BUCKET/latest/linux-arm64/" --recursive
+      - name: Restart the control plane, one task at a time
+        run: aws ecs update-service --cluster tidegate --service tidegated --force-new-deployment > /dev/null

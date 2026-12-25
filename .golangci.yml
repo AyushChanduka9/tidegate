@@ -1,0 +1,6 @@
+version: "2"
+linters:
+  enable: [bodyclose, errorlint, gocritic, misspell, unconvert, unparam]
+  exclusions:
+    generated: strict
+    presets: [std-error-handling]

@@ -1,0 +1,11 @@
+/bin/
+/tmp/
+/dev/
+node_modules/
+web/dist/*
+!web/dist/.gitkeep
+*.pem
+.terraform/
+*.tfstate*
+*.tfvars
+!example.tfvars

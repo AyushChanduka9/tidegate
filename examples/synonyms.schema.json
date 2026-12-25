@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "required": ["synonyms"],
+  "additionalProperties": false,
+  "properties": {
+    "synonyms": {
+      "type": "array",
+      "items": { "type": "array", "minItems": 2, "items": { "type": "string", "minLength": 1 } }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"rules":[{"id":"internal-test","type":"execute","enabled":false},{"id":"sqli","type":"block","enabled":true}]}
