@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { call, KeySummary, PublishResult, Scenario, useDemo } from './api'
+import { call, KeySummary, PublishResult, Scenario, recorded, useDemo } from './api'
 import { State } from './parts'
 
 const LAUNCHED = 'tidegate-launched'
@@ -19,7 +19,7 @@ export function Scenarios({ keys, only }: { keys: KeySummary[]; only?: string })
   return (
     <section className="scenarios">
       <h2>{only ? 'Scenarios for this service' : 'Run a scenario'}</h2>
-      {!only && <p className="muted">Each one publishes a real change to the demo fleet. Bake times are ten times shorter than in production.</p>}
+      {!only && <p className="muted">{recorded ? 'Each one plays back what the real system did.' : 'Each one publishes a real change to the demo fleet.'} Bake times are ten times shorter than in production.</p>}
       <ul>
         {list.map((s) => (
           <Card key={s.id} s={s} summary={keys.find((k) => k.env === s.env && k.key === s.key)} />

@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react'
-import { ApiError, call, Me, token, useDemo } from './api'
+import { ApiError, call, Me, recorded, token, useDemo } from './api'
 import { Harbour, Mark } from './Harbour'
 
 export function SignIn({ expired, done }: { expired: boolean; done: () => void }) {
@@ -10,6 +10,7 @@ export function SignIn({ expired, done }: { expired: boolean; done: () => void }
   const [healthy, setHealthy] = useState<boolean>()
   const demo = useDemo()
   useEffect(() => {
+    if (recorded) return
     const ask = () =>
       fetch('/healthz').then(
         (r) => setHealthy(r.ok),
@@ -74,7 +75,9 @@ export function SignIn({ expired, done }: { expired: boolean; done: () => void }
               {busy ? 'Signing in…' : 'Sign in'}
             </button>
             <p id="token-help" className="muted small">
-              Whoever runs the control plane gives you a token. This tab forgets it when you close it.
+              {recorded
+                ? 'Pick a demo account below. This site plays a recording and has no server.'
+                : 'Whoever runs the control plane gives you a token. This tab forgets it when you close it.'}
             </p>
           </form>
           {demo && (
@@ -89,10 +92,12 @@ export function SignIn({ expired, done }: { expired: boolean; done: () => void }
             </section>
           )}
         </div>
-        <p className={`health ${healthy === false ? 'down' : ''}`} role="status">
-          <i aria-hidden="true" />
-          {healthy === undefined ? 'Checking the control plane' : healthy ? `${location.host} is up` : `${location.host} is not healthy`}
-        </p>
+        {!recorded && (
+          <p className={`health ${healthy === false ? 'down' : ''}`} role="status">
+            <i aria-hidden="true" />
+            {healthy === undefined ? 'Checking the control plane' : healthy ? `${location.host} is up` : `${location.host} is not healthy`}
+          </p>
+        )}
       </main>
       <aside aria-hidden="true">
         <p>Every change passes the gate, a few servers at a time.</p>

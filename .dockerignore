@@ -9,3 +9,4 @@ bench/*
 !bench/results
 deploy/terraform
 **/*.pem
+web/dist-recorded

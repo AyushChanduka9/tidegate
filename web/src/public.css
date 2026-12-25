@@ -1,11 +1,20 @@
 /* The landing page and the sign-in page. */
+#root { position: relative; }
+#root:has(> .signin) { display: flex; flex-direction: column; min-height: 100svh; }
+.landing { position: relative; }
 .landing, .signin { --deep: #0a363f; --sea: #0d4650; --foam: #eaf5f2; --coral: #ff7d52; color: #0a2a31; background: #fff; color-scheme: light; font-size: 1.07rem; }
 .landing h1, .landing h2, .signin h1 { font-weight: 800; letter-spacing: -0.02em; line-height: 1.08; text-wrap: balance; }
 .landing p { margin: 0; text-wrap: pretty; }
 .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 750; font-size: 1.15rem; text-decoration: none; }
-.button { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 8px; font-weight: 700; text-decoration: none; }
+.button { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 8px; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .button.coral { background: var(--coral); color: #2c0d02; }
 .button.coral:hover { background: #ff9672; }
+.button.plain { min-height: 40px; color: #fff; }
+.button.plain:hover { text-decoration: underline; text-underline-offset: 4px; }
+.top > div { display: flex; }
+.button.deep { background: #0a363f; color: #fff; }
+.button.deep:hover { background: #12505c; }
+.choices { display: flex; flex-wrap: wrap; gap: 10px; }
 .button.light { min-height: 40px; background: #ffffff1f; color: #fff; }
 .button.light:hover { background: #ffffff38; }
 .landing :focus-visible { outline-color: var(--coral); }
@@ -74,7 +83,7 @@ button.link { padding: 0; min-height: 0; border: 0; background: none; font: inhe
 .landing footer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 40px; padding-block: 28px; background: var(--deep); color: #fff; }
 .landing footer p { flex: 1 1 320px; font-size: 0.93rem; color: #b4cfcc; }
 
-.signin { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); min-height: 100svh; font-size: 1rem; }
+.signin { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); flex: 1; font-size: 1rem; }
 .signin main { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; width: 100%; padding: 26px max(5vw, 20px); max-width: none; }
 .signin .box { width: min(400px, 100%); margin: 0 auto; }
 .signin h1 { margin: 0 0 6px; font-size: 2.2rem; }
@@ -119,4 +128,7 @@ button.link { padding: 0; min-height: 0; border: 0; background: none; font: inhe
 @media (prefers-reduced-motion: reduce) {
   .gate, .swell, .dots .hit { animation: none; }
   .g0 { transform: translateY(44px); }
+}
+@media (max-width: 480px) {
+  .top .button.plain { display: none; }
 }

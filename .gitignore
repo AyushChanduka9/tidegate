@@ -9,3 +9,4 @@ web/dist/*
 *.tfstate*
 *.tfvars
 !example.tfvars
+web/dist-recorded/

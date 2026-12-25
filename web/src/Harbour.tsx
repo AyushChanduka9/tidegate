@@ -69,5 +69,5 @@ export function Harbour() {
 }
 
 export function Mark({ size = 26 }: { size?: number }) {
-  return <img src="/icon.svg" alt="" width={size} height={size} />
+  return <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" width={size} height={size} />
 }

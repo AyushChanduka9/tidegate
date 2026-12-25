@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build"
+    "build": "tsc --noEmit && vite build",
+    "build:recorded": "tsc --noEmit && VITE_RECORDED=1 vite build --base=/tidegate/ --outDir=dist-recorded"
   },
   "dependencies": {
     "@fontsource-variable/schibsted-grotesk": "^5.3.1",

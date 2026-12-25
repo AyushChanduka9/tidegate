@@ -53,88 +53,92 @@ export function Fleet({ k, keys }: { k: KeySummary; keys: KeySummary[] }) {
       {detail && <Waves r={detail.rollout} targets={detail.targets ?? []} />}
       {data && instances.length === 0 && <p className="empty">No servers receive this key yet. Start an agent whose labels match the key's selector.</p>}
 
-      <div className="fleet">
-        <div>
-          <div className="tools">
-            <ul className="legend">
-              {Object.values(looks).map((l) => (
-                <li key={l.name} className={counts[l.className] ? '' : 'unused'}>
-                  <span className={`cell ${l.className}`} aria-hidden="true">
-                    {l.glyph}
-                  </span>
-                  {l.name} <b>{counts[l.className]}</b>
-                </li>
-              ))}
-            </ul>
-            <label>
-              Group by{' '}
-              <select value={by} onChange={(e) => setBy(e.target.value)}>
-                <option value="stratum">what the judge compares</option>
-                {labels.map((l) => (
-                  <option key={l}>{l}</option>
-                ))}
-              </select>
-            </label>
-          </div>
-          {[...groups].sort().map(([name, members]) => {
-            const changed = members.filter((i) => ['APPLIED', 'ASSIGNED', 'REVERTED'].includes(i.targetStatus ?? '')).length
-            return (
-              <div className="stratum" key={name}>
-                <h2>
-                  {name} <span className="count">{changed ? `${changed} of ${members.length} servers got the change` : `${members.length} servers`}</span>
-                </h2>
-                <ul className="grid">
-                  {members.map((i) => {
-                    const l = look(i)
-                    const text = `${i.id}: ${l.name.toLowerCase()}${i.wave ? `, wave ${i.wave}` : ''}`
-                    return (
-                      <li key={i.id}>
-                        <button className={`cell ${l.className}`} title={text} aria-label={text} aria-pressed={i.id === chosen} onClick={() => setChosen(i.id === chosen ? '' : i.id)}>
-                          {l.glyph || i.id.split('-').at(-1)}
-                        </button>
-                      </li>
-                    )
-                  })}
+      {data && (
+        <>
+          <div className="fleet">
+            <div>
+              <div className="tools">
+                <ul className="legend">
+                  {Object.values(looks).map((l) => (
+                    <li key={l.name} className={counts[l.className] ? '' : 'unused'}>
+                      <span className={`cell ${l.className}`} aria-hidden="true">
+                        {l.glyph}
+                      </span>
+                      {l.name} <b>{counts[l.className]}</b>
+                    </li>
+                  ))}
                 </ul>
+                <label>
+                  Group by{' '}
+                  <select value={by} onChange={(e) => setBy(e.target.value)}>
+                    <option value="stratum">what the judge compares</option>
+                    {labels.map((l) => (
+                      <option key={l}>{l}</option>
+                    ))}
+                  </select>
+                </label>
               </div>
-            )
-          })}
-        </div>
-        <aside>
-          {one && (
-            <div className="server">
-              <h2>{one.id}</h2>
-              <dl>
-                <dt>State</dt>
-                <dd>{look(one).name}</dd>
-                <dt>Assigned version</dt>
-                <dd>
-                  <code>{short(one.assignedDigest)}</code>
-                </dd>
-                {one.wave ? (
-                  <>
-                    <dt>Wave</dt>
-                    <dd>{one.wave}</dd>
-                  </>
-                ) : null}
-                {Object.entries(one.labels ?? {})
-                  .sort()
-                  .map(([l, v]) => [<dt key={l}>{words(l)}</dt>, <dd key={l + v}>{v}</dd>])}
-              </dl>
+              {[...groups].sort().map(([name, members]) => {
+                const changed = members.filter((i) => ['APPLIED', 'ASSIGNED', 'REVERTED'].includes(i.targetStatus ?? '')).length
+                return (
+                  <div className="stratum" key={name}>
+                    <h2>
+                      {name} <span className="count">{changed ? `${changed} of ${members.length} servers got the change` : `${members.length} servers`}</span>
+                    </h2>
+                    <ul className="grid">
+                      {members.map((i) => {
+                        const l = look(i)
+                        const text = `${i.id}: ${l.name.toLowerCase()}${i.wave ? `, wave ${i.wave}` : ''}`
+                        return (
+                          <li key={i.id}>
+                            <button className={`cell ${l.className}`} title={text} aria-label={text} aria-pressed={i.id === chosen} onClick={() => setChosen(i.id === chosen ? '' : i.id)}>
+                              {l.glyph || i.id.split('-').at(-1)}
+                            </button>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  </div>
+                )
+              })}
             </div>
-          )}
-          {detail && (
-            <>
-              <h2>Latest rollout, step by step</h2>
-              <Timeline events={detail.events ?? []} />
-              <p>
-                <a href={rolloutLink}>Charts, change and risk</a>
-              </p>
-            </>
-          )}
-        </aside>
-      </div>
-      <Scenarios keys={keys} only={k.key} />
+            <aside>
+              {one && (
+                <div className="server">
+                  <h2>{one.id}</h2>
+                  <dl>
+                    <dt>State</dt>
+                    <dd>{look(one).name}</dd>
+                    <dt>Assigned version</dt>
+                    <dd>
+                      <code>{short(one.assignedDigest)}</code>
+                    </dd>
+                    {one.wave ? (
+                      <>
+                        <dt>Wave</dt>
+                        <dd>{one.wave}</dd>
+                      </>
+                    ) : null}
+                    {Object.entries(one.labels ?? {})
+                      .sort()
+                      .map(([l, v]) => [<dt key={l}>{words(l)}</dt>, <dd key={l + v}>{v}</dd>])}
+                  </dl>
+                </div>
+              )}
+              {detail && (
+                <>
+                  <h2>Latest rollout, step by step</h2>
+                  <Timeline events={detail.events ?? []} />
+                  <p>
+                    <a href={rolloutLink}>Charts, change and risk</a>
+                  </p>
+                </>
+              )}
+            </aside>
+          </div>
+          <Scenarios keys={keys} only={k.key} />
+        </>
+      )}
     </section>
   )
 }

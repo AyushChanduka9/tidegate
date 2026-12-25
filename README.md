@@ -2,6 +2,10 @@
 
 **Tidegate rolls configuration out the way careful teams roll out code: to a few servers, then more, and back by itself when something breaks.**
 
+**[Live demo](https://ayushchanduka9.github.io/tidegate/)** · **[Video, 71 seconds](https://ayushchanduka9.github.io/tidegate/demo.mp4)**
+
+<a href="https://ayushchanduka9.github.io/tidegate/demo.mp4"><img src="docs/images/demo.jpg" width="720" alt="The fleet page during a rollout: three servers, one in each region, try the new version before the others"></a>
+
 On 18 November 2025 a generated file doubled in size, reached every Cloudflare proxy within minutes, and took a large part of the web down. Google Cloud (12 June 2025) and Cloudflare again (5 December 2025) had the same pattern: code goes through canaries, while config goes everywhere at once. Tidegate replays those three outages against small services that fail the way the postmortems describe, with and without protection.
 
 <!-- results:replays -->
@@ -61,6 +65,8 @@ docker compose -p tidegate exec -e TIDEGATE_TOKEN=local-demo-token-2 -e TIDEGATE
 A version that was rolled back is quarantined. Publishing the same file again does nothing until an approver releases it on the Config page. Scenarios stamp each launch with a new revision, so they can run again.
 
 `make down` stops everything and keeps the data.
+
+The [live demo](https://ayushchanduka9.github.io/tidegate/) is this dashboard without a server behind it. `make record` launches all ten changes on the running system and saves what the dashboard was told, second by second, and the site plays that back. `make video` films the running system.
 
 ## How it works
 
@@ -159,6 +165,7 @@ The plain score knows which *keys* are dangerous. Between a good and a bad chang
 - Config arrives more slowly. That is the trade.
 - In the last wave no server is left on the old version. The judge compares with the same servers before the rollout, which is weaker.
 - A server with a combination of labels nobody had before, joining during a rollout, gets the new version in the last wave without a canary of its kind.
+- The live demo can play back what was recorded and nothing else. Pausing, resuming and your own changes need the full system.
 - The demo services are small programs written for this project. They imitate published failure modes and say nothing about the companies' real systems.
 - All results come from one laptop. The [AWS deployment](docs/aws.md) is written and validated, and has never been applied.
 
@@ -172,7 +179,8 @@ The plain score knows which *keys* are dangerous. Between a good and a bad chang
 | [internal/agent](internal/agent) | Trial, probe, undo, crash recovery |
 | [sdk/go](sdk/go) | Reading config from an application |
 | [sim](sim) | Fleet, replays, benchmarks, simulated histories |
+| [web/recorded](web/recorded) | The recording behind the live demo, and the scripts that record and film |
 | [docs/decisions](docs/decisions) | Why it is built this way, and what each choice costs |
 | [docs/operations.md](docs/operations.md) | Running it, and what to do when it stops you |
 
-Every table above is written into this file by `tidegate-sim report` from the files in [bench/results](bench/results). `make replays` and `make bench` measure them again.
+The tables with measurements are written into this file by `tidegate-sim report` from the files in [bench/results](bench/results). `make replays` and `make bench` measure them again.

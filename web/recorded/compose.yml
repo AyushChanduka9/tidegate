@@ -1,0 +1,25 @@
+# Records the demo while `make dev` is up. `make record` writes recording.json,
+# which the hosted demo plays back. `make video` writes docs/demo.mp4.
+name: tidegate-record
+services:
+  record:
+    image: node:22-alpine
+    working_dir: /recorded
+    volumes: [.:/recorded]
+    environment: {TIDEGATE_URL: http://tidegated-a:8080}
+    networks: [demo]
+    command: node record.mjs
+  film:
+    build:
+      dockerfile_inline: |
+        FROM mcr.microsoft.com/playwright:v1.56.0-noble
+        RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg && rm -rf /var/lib/apt/lists/*
+        WORKDIR /film
+        RUN npm install playwright@1.56.0
+    ipc: host
+    volumes: [./film.mjs:/film/film.mjs:ro, ../../docs:/docs]
+    environment: {TIDEGATE_URL: http://tidegated-a:8080}
+    networks: [demo]
+    command: node film.mjs /docs/demo.mp4 /docs/images/demo.jpg
+networks:
+  demo: {name: tidegate_default, external: true}

@@ -92,18 +92,22 @@ export type PublishResult = { digest: string; rolloutId?: string; message: strin
 export type Scenario = { id: string; env: string; key: string; title: string; what: string; why: string; expect: string; content: object; emergency?: string }
 export type Demo = { accounts: { label: string; detail: string; token: string }[]; scenarios: Scenario[] }
 
+/** Set in the hosted demo, which plays a recording and has no server. */
+export const recorded = import.meta.env.VITE_RECORDED ? import('./recorded') : undefined
+
 let demo: Promise<Demo | undefined> | undefined
 /** Scenarios and sign-ins of a demo installation. A real one has none. */
 export function useDemo(): Demo | undefined {
   const [d, set] = useState<Demo>()
   useEffect(() => {
-    demo ??= fetch('/demo.json').then((r) => (r.ok ? (r.json() as Promise<Demo>) : undefined))
+    demo ??= recorded?.then((r) => r.demo) ?? fetch('/demo.json').then((r) => (r.ok ? (r.json() as Promise<Demo>) : undefined))
     demo.then(set, () => (demo = undefined))
   }, [])
   return d
 }
 
 export async function call<T>(method: string, body: object = {}, as = token.get()): Promise<T> {
+  if (recorded) return (await recorded).answer(method, body, as) as T
   const resp = await fetch(`/tidegate.v1.AdminService/${method}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${as}` },

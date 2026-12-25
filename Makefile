@@ -4,9 +4,10 @@ COMPOSE = docker compose -f deploy/compose/compose.yml
 TEST    = $(COMPOSE) -p tidegate-test
 BENCH   = $(COMPOSE) -p tidegate-bench
 SIM     = $(BENCH) run --rm --use-aliases bench
+RECORD  = docker compose -f web/recorded/compose.yml
 TF      = docker compose -f deploy/terraform/check.yml run --rm terraform
 
-.PHONY: dev down test lint dst replays bench report proto tf-check aws-plan aws-up aws-down
+.PHONY: dev record video down test lint dst replays bench report proto tf-check aws-plan aws-up aws-down
 
 dev: ## the whole system with a demo fleet; dashboard on http://localhost:8080
 	$(COMPOSE) up -d --build
@@ -14,6 +15,12 @@ dev: ## the whole system with a demo fleet; dashboard on http://localhost:8080
 
 down:
 	$(COMPOSE) down
+
+record: ## plays every scenario on the running demo and saves it for the hosted demo
+	$(RECORD) run --rm record
+
+video: ## films the running demo into docs/demo.mp4
+	$(RECORD) run --rm --build film
 
 test: ## unit, property, crash and database tests with the race detector
 	$(TEST) run --rm go go test -race ./...

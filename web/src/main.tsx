@@ -1,11 +1,11 @@
 import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/schibsted-grotesk'
-import { ApiError, KeySummary, Me, token, useLive } from './api'
+import { ApiError, KeySummary, Me, recorded, token, useLive } from './api'
 import { Fleet } from './Fleet'
 import { Mark } from './Harbour'
 import { KeyView } from './KeyView'
-import { Landing } from './Landing'
+import { Landing, repository } from './Landing'
 import { Overview } from './Overview'
 import { Problem } from './parts'
 import { RolloutView } from './RolloutView'
@@ -43,6 +43,18 @@ function App() {
       />
     )
   return <Dashboard route={route} />
+}
+
+function Notice() {
+  const [on, set] = useState('')
+  useEffect(() => {
+    recorded?.then((r) => set(r.recordedOn.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })))
+  }, [])
+  return (
+    <p className="notice">
+      Recorded from a real run of the full system{on && ` on ${on}`}. <a href={repository}>Source and how to run it</a>
+    </p>
+  )
 }
 
 function Dashboard({ route }: { route: ReturnType<typeof useRoute> }) {
@@ -133,6 +145,7 @@ function Dashboard({ route }: { route: ReturnType<typeof useRoute> }) {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
+    {recorded && <Notice />}
     <App />
   </StrictMode>,
 )

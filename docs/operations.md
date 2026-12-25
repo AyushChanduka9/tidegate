@@ -49,3 +49,5 @@ Scrape at least four times per bake. With a 15 s interval, bakes under a minute 
 | approver | also approve, resume, unfreeze, release, and change key definitions |
 
 Tokens are random, at least 16 characters, and stored as SHA-256. `TIDEGATE_TOKENS=name:role:token,...` adds them at start.
+
+`tidegated --demo file.json` (or `TIDEGATE_DEMO`) puts one-click accounts and scenarios on the dashboard. It hands the tokens in that file to anyone who can open the page, so never set it in production.

@@ -115,12 +115,13 @@ th.num, td.num { text-align: right; white-space: nowrap; }
 .frozen { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; margin-top: 16px; padding: 10px 16px; background: color-mix(in oklab, var(--warning) 18%, var(--surface)); border-radius: 6px; }
 .frozen p { margin: 0; }
 
+.notice { margin: 0; padding: 7px 24px; background: #0a363f; color: #eaf5f2; font-size: 0.9rem; text-align: center; }
 .muted { color: var(--ink-2); }
 nav .me { display: flex; align-items: center; gap: 14px; margin-left: auto; }
 b, strong { font-weight: 650; }
 
 .totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; margin: 20px 0 0; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-.totals div { display: flex; flex-direction: column-reverse; padding: 14px 18px; background: var(--surface); }
+.totals div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 14px 18px; background: var(--surface); }
 .totals dt { color: var(--ink-2); }
 .totals dd { margin: 0; font-size: 1.7rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .totals .info dd { color: light-dark(#1b64be, #6fb0f5); }

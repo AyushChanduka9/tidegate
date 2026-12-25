@@ -5,7 +5,7 @@ import failover from '../../bench/results/failover.json'
 import falseAlarms from '../../bench/results/false-alarms.json'
 import fanout from '../../bench/results/fanout.json'
 import killswitch from '../../bench/results/replay-killswitch.json'
-import { token } from './api'
+import { recorded, token } from './api'
 import { Harbour, Mark } from './Harbour'
 
 // Every number on this page is read from bench/results, where the replays and
@@ -35,6 +35,7 @@ const modes = [
   { mode: 'tidegate, guards off', title: 'Tidegate without file checks', note: 'As if nobody had foreseen this problem.' },
   { mode: 'tidegate, full', title: 'Tidegate', note: 'File checks, waves and automatic undo.' },
 ]
+export const repository = 'https://github.com/AyushChanduka9/tidegate'
 const int = (n: number) => n.toLocaleString('en-US')
 
 const steps = [
@@ -59,17 +60,29 @@ export function Landing() {
         <a className="brand" href="#/">
           <Mark /> Tidegate
         </a>
-        <a className="button light" href={app}>
-          {token.get() ? 'Open dashboard' : 'Sign in'}
-        </a>
+        <div>
+          <a className="button plain" href={repository}>
+            Source code
+          </a>
+          <a className="button light" href={app}>
+            {token.get() ? 'Open dashboard' : 'Sign in'}
+          </a>
+        </div>
       </header>
       <section className="hero">
         <div className="pitch">
           <h1>Ship config changes without taking everything down</h1>
           <p>Tidegate lets a change through to a few servers, compares them with the rest, and takes it back by itself when something breaks.</p>
-          <a className="button coral" href={app}>
-            See it catch an outage
-          </a>
+          <div className="choices">
+            <a className="button coral" href={app}>
+              See it catch an outage
+            </a>
+            {recorded && (
+              <a className="button deep" href={`${import.meta.env.BASE_URL}demo.mp4`}>
+                Watch the video
+              </a>
+            )}
+          </div>
         </div>
         <Harbour />
       </section>
