@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"math/rand/v2"
 	"net/http"
+	"sync/atomic"
 	"time"
 )
 
@@ -155,3 +156,99 @@ type Idle struct{}
 
 func (Idle) Load([]byte) error { return nil }
 func (Idle) Serve() Response   { return ok("") }
+
+// SearchService answers slower the more results it reranks, and never fails
+// because of it. A full scan goes to a database that all search servers share,
+// so one server that scans makes every server fail now and then.
+type SearchService struct {
+	Shared *SharedDB
+	config SearchConfig
+}
+
+// SharedDB counts the servers that overload it.
+type SharedDB struct{ scanning atomic.Int32 }
+
+type SearchConfig struct {
+	RerankDepth int  `json:"rerank_depth"`
+	FullScan    bool `json:"full_scan"`
+}
+
+func (s *SearchService) Load(config []byte) error {
+	var c SearchConfig
+	if err := json.Unmarshal(config, &c); err != nil {
+		return err
+	}
+	if c.FullScan != s.config.FullScan {
+		if c.FullScan {
+			s.Shared.scanning.Add(1)
+		} else {
+			s.Shared.scanning.Add(-1)
+		}
+	}
+	s.config = c
+	return nil
+}
+
+func (s *SearchService) Serve() Response {
+	r := ok("")
+	r.Latency += time.Duration(s.config.RerankDepth) * 20 * time.Microsecond
+	if s.Shared.scanning.Load() > 0 && rand.Float64() < 0.08 {
+		r.Code = http.StatusServiceUnavailable
+	}
+	return r
+}
+
+// CheckoutService sends payments to one provider per region. A provider that
+// was switched off fails every payment sent to it.
+type CheckoutService struct {
+	Region   string
+	provider string
+}
+
+type PaymentRoutes struct {
+	Routes map[string]string `json:"routes"` // region -> provider
+}
+
+const retiredProvider = "legacy-pay"
+
+func (c *CheckoutService) Load(config []byte) error {
+	var r PaymentRoutes
+	if err := json.Unmarshal(config, &r); err != nil {
+		return err
+	}
+	c.provider = r.Routes[c.Region]
+	return nil
+}
+
+func (c *CheckoutService) Serve() Response {
+	if c.provider == retiredProvider {
+		return Response{Code: http.StatusBadGateway, Latency: 2 * time.Millisecond}
+	}
+	return ok("")
+}
+
+// CacheService works out how often to refresh a path from its lifetime. A
+// lifetime of zero divides by zero and kills the process while it loads.
+type CacheService struct{ refreshPerHour map[string]int }
+
+type CacheRules struct {
+	Rules []CacheRule `json:"rules"`
+}
+type CacheRule struct {
+	Path string `json:"path"`
+	TTL  int    `json:"ttl_seconds"`
+}
+
+func (s *CacheService) Load(config []byte) error {
+	var c CacheRules
+	if err := json.Unmarshal(config, &c); err != nil {
+		return err
+	}
+	s.refreshPerHour = map[string]int{}
+	for _, r := range c.Rules {
+		s.refreshPerHour[r.Path] = 3600 / r.TTL
+	}
+	return nil
+}
+
+func (s *CacheService) Serve() Response { return ok("") }

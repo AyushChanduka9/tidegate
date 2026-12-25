@@ -77,7 +77,95 @@ func (x PublishResponse_Outcome) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use PublishResponse_Outcome.Descriptor instead.
 func (PublishResponse_Outcome) EnumDescriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{9, 0}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{11, 0}
+}
+
+type WhoAmIRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WhoAmIRequest) Reset() {
+	*x = WhoAmIRequest{}
+	mi := &file_tidegate_v1_admin_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WhoAmIRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WhoAmIRequest) ProtoMessage() {}
+
+func (x *WhoAmIRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_tidegate_v1_admin_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WhoAmIRequest.ProtoReflect.Descriptor instead.
+func (*WhoAmIRequest) Descriptor() ([]byte, []int) {
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{0}
+}
+
+type WhoAmIResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Role          string                 `protobuf:"bytes,2,opt,name=role,proto3" json:"role,omitempty"` // viewer, publisher or approver
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WhoAmIResponse) Reset() {
+	*x = WhoAmIResponse{}
+	mi := &file_tidegate_v1_admin_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WhoAmIResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WhoAmIResponse) ProtoMessage() {}
+
+func (x *WhoAmIResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_tidegate_v1_admin_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WhoAmIResponse.ProtoReflect.Descriptor instead.
+func (*WhoAmIResponse) Descriptor() ([]byte, []int) {
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *WhoAmIResponse) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *WhoAmIResponse) GetRole() string {
+	if x != nil {
+		return x.Role
+	}
+	return ""
 }
 
 type PutKeyRequest struct {
@@ -89,7 +177,7 @@ type PutKeyRequest struct {
 
 func (x *PutKeyRequest) Reset() {
 	*x = PutKeyRequest{}
-	mi := &file_tidegate_v1_admin_proto_msgTypes[0]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -101,7 +189,7 @@ func (x *PutKeyRequest) String() string {
 func (*PutKeyRequest) ProtoMessage() {}
 
 func (x *PutKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tidegate_v1_admin_proto_msgTypes[0]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -114,7 +202,7 @@ func (x *PutKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PutKeyRequest.ProtoReflect.Descriptor instead.
 func (*PutKeyRequest) Descriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{0}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *PutKeyRequest) GetDefinitionYaml() string {
@@ -134,7 +222,7 @@ type PutKeyResponse struct {
 
 func (x *PutKeyResponse) Reset() {
 	*x = PutKeyResponse{}
-	mi := &file_tidegate_v1_admin_proto_msgTypes[1]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -146,7 +234,7 @@ func (x *PutKeyResponse) String() string {
 func (*PutKeyResponse) ProtoMessage() {}
 
 func (x *PutKeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tidegate_v1_admin_proto_msgTypes[1]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -159,7 +247,7 @@ func (x *PutKeyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PutKeyResponse.ProtoReflect.Descriptor instead.
 func (*PutKeyResponse) Descriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{1}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *PutKeyResponse) GetEnv() string {
@@ -185,7 +273,7 @@ type ListKeysRequest struct {
 
 func (x *ListKeysRequest) Reset() {
 	*x = ListKeysRequest{}
-	mi := &file_tidegate_v1_admin_proto_msgTypes[2]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -197,7 +285,7 @@ func (x *ListKeysRequest) String() string {
 func (*ListKeysRequest) ProtoMessage() {}
 
 func (x *ListKeysRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tidegate_v1_admin_proto_msgTypes[2]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -210,7 +298,7 @@ func (x *ListKeysRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListKeysRequest.ProtoReflect.Descriptor instead.
 func (*ListKeysRequest) Descriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{2}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *ListKeysRequest) GetEnv() string {
@@ -237,7 +325,7 @@ type KeySummary struct {
 
 func (x *KeySummary) Reset() {
 	*x = KeySummary{}
-	mi := &file_tidegate_v1_admin_proto_msgTypes[3]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -249,7 +337,7 @@ func (x *KeySummary) String() string {
 func (*KeySummary) ProtoMessage() {}
 
 func (x *KeySummary) ProtoReflect() protoreflect.Message {
-	mi := &file_tidegate_v1_admin_proto_msgTypes[3]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -262,7 +350,7 @@ func (x *KeySummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use KeySummary.ProtoReflect.Descriptor instead.
 func (*KeySummary) Descriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{3}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *KeySummary) GetEnv() string {
@@ -330,7 +418,7 @@ type ListKeysResponse struct {
 
 func (x *ListKeysResponse) Reset() {
 	*x = ListKeysResponse{}
-	mi := &file_tidegate_v1_admin_proto_msgTypes[4]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -342,7 +430,7 @@ func (x *ListKeysResponse) String() string {
 func (*ListKeysResponse) ProtoMessage() {}
 
 func (x *ListKeysResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tidegate_v1_admin_proto_msgTypes[4]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -355,7 +443,7 @@ func (x *ListKeysResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListKeysResponse.ProtoReflect.Descriptor instead.
 func (*ListKeysResponse) Descriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{4}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ListKeysResponse) GetKeys() []*KeySummary {
@@ -375,7 +463,7 @@ type GetKeyRequest struct {
 
 func (x *GetKeyRequest) Reset() {
 	*x = GetKeyRequest{}
-	mi := &file_tidegate_v1_admin_proto_msgTypes[5]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -387,7 +475,7 @@ func (x *GetKeyRequest) String() string {
 func (*GetKeyRequest) ProtoMessage() {}
 
 func (x *GetKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tidegate_v1_admin_proto_msgTypes[5]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -400,7 +488,7 @@ func (x *GetKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetKeyRequest.ProtoReflect.Descriptor instead.
 func (*GetKeyRequest) Descriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{5}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *GetKeyRequest) GetEnv() string {
@@ -430,7 +518,7 @@ type Version struct {
 
 func (x *Version) Reset() {
 	*x = Version{}
-	mi := &file_tidegate_v1_admin_proto_msgTypes[6]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -442,7 +530,7 @@ func (x *Version) String() string {
 func (*Version) ProtoMessage() {}
 
 func (x *Version) ProtoReflect() protoreflect.Message {
-	mi := &file_tidegate_v1_admin_proto_msgTypes[6]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -455,7 +543,7 @@ func (x *Version) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Version.ProtoReflect.Descriptor instead.
 func (*Version) Descriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{6}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *Version) GetDigest() string {
@@ -504,7 +592,7 @@ type GetKeyResponse struct {
 
 func (x *GetKeyResponse) Reset() {
 	*x = GetKeyResponse{}
-	mi := &file_tidegate_v1_admin_proto_msgTypes[7]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -516,7 +604,7 @@ func (x *GetKeyResponse) String() string {
 func (*GetKeyResponse) ProtoMessage() {}
 
 func (x *GetKeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tidegate_v1_admin_proto_msgTypes[7]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -529,7 +617,7 @@ func (x *GetKeyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetKeyResponse.ProtoReflect.Descriptor instead.
 func (*GetKeyResponse) Descriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{7}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *GetKeyResponse) GetSummary() *KeySummary {
@@ -566,7 +654,7 @@ type PublishRequest struct {
 
 func (x *PublishRequest) Reset() {
 	*x = PublishRequest{}
-	mi := &file_tidegate_v1_admin_proto_msgTypes[8]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -578,7 +666,7 @@ func (x *PublishRequest) String() string {
 func (*PublishRequest) ProtoMessage() {}
 
 func (x *PublishRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tidegate_v1_admin_proto_msgTypes[8]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -591,7 +679,7 @@ func (x *PublishRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishRequest.ProtoReflect.Descriptor instead.
 func (*PublishRequest) Descriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{8}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *PublishRequest) GetEnv() string {
@@ -634,7 +722,7 @@ type PublishResponse struct {
 
 func (x *PublishResponse) Reset() {
 	*x = PublishResponse{}
-	mi := &file_tidegate_v1_admin_proto_msgTypes[9]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -646,7 +734,7 @@ func (x *PublishResponse) String() string {
 func (*PublishResponse) ProtoMessage() {}
 
 func (x *PublishResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tidegate_v1_admin_proto_msgTypes[9]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -659,7 +747,7 @@ func (x *PublishResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishResponse.ProtoReflect.Descriptor instead.
 func (*PublishResponse) Descriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{9}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *PublishResponse) GetDigest() string {
@@ -701,7 +789,7 @@ type SetFirstVersionRequest struct {
 
 func (x *SetFirstVersionRequest) Reset() {
 	*x = SetFirstVersionRequest{}
-	mi := &file_tidegate_v1_admin_proto_msgTypes[10]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -713,7 +801,7 @@ func (x *SetFirstVersionRequest) String() string {
 func (*SetFirstVersionRequest) ProtoMessage() {}
 
 func (x *SetFirstVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tidegate_v1_admin_proto_msgTypes[10]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -726,7 +814,7 @@ func (x *SetFirstVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetFirstVersionRequest.ProtoReflect.Descriptor instead.
 func (*SetFirstVersionRequest) Descriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{10}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *SetFirstVersionRequest) GetEnv() string {
@@ -758,7 +846,7 @@ type SetFirstVersionResponse struct {
 
 func (x *SetFirstVersionResponse) Reset() {
 	*x = SetFirstVersionResponse{}
-	mi := &file_tidegate_v1_admin_proto_msgTypes[11]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -770,7 +858,7 @@ func (x *SetFirstVersionResponse) String() string {
 func (*SetFirstVersionResponse) ProtoMessage() {}
 
 func (x *SetFirstVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tidegate_v1_admin_proto_msgTypes[11]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -783,7 +871,7 @@ func (x *SetFirstVersionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetFirstVersionResponse.ProtoReflect.Descriptor instead.
 func (*SetFirstVersionResponse) Descriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{11}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{13}
 }
 
 type GetContentRequest struct {
@@ -797,7 +885,7 @@ type GetContentRequest struct {
 
 func (x *GetContentRequest) Reset() {
 	*x = GetContentRequest{}
-	mi := &file_tidegate_v1_admin_proto_msgTypes[12]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -809,7 +897,7 @@ func (x *GetContentRequest) String() string {
 func (*GetContentRequest) ProtoMessage() {}
 
 func (x *GetContentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tidegate_v1_admin_proto_msgTypes[12]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -822,7 +910,7 @@ func (x *GetContentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetContentRequest.ProtoReflect.Descriptor instead.
 func (*GetContentRequest) Descriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{12}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *GetContentRequest) GetEnv() string {
@@ -855,7 +943,7 @@ type GetContentResponse struct {
 
 func (x *GetContentResponse) Reset() {
 	*x = GetContentResponse{}
-	mi := &file_tidegate_v1_admin_proto_msgTypes[13]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -867,7 +955,7 @@ func (x *GetContentResponse) String() string {
 func (*GetContentResponse) ProtoMessage() {}
 
 func (x *GetContentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tidegate_v1_admin_proto_msgTypes[13]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -880,7 +968,7 @@ func (x *GetContentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetContentResponse.ProtoReflect.Descriptor instead.
 func (*GetContentResponse) Descriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{13}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *GetContentResponse) GetContent() []byte {
@@ -915,7 +1003,7 @@ type Rollout struct {
 
 func (x *Rollout) Reset() {
 	*x = Rollout{}
-	mi := &file_tidegate_v1_admin_proto_msgTypes[14]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -927,7 +1015,7 @@ func (x *Rollout) String() string {
 func (*Rollout) ProtoMessage() {}
 
 func (x *Rollout) ProtoReflect() protoreflect.Message {
-	mi := &file_tidegate_v1_admin_proto_msgTypes[14]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -940,7 +1028,7 @@ func (x *Rollout) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Rollout.ProtoReflect.Descriptor instead.
 func (*Rollout) Descriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{14}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *Rollout) GetId() int64 {
@@ -1075,7 +1163,7 @@ type Target struct {
 
 func (x *Target) Reset() {
 	*x = Target{}
-	mi := &file_tidegate_v1_admin_proto_msgTypes[15]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1087,7 +1175,7 @@ func (x *Target) String() string {
 func (*Target) ProtoMessage() {}
 
 func (x *Target) ProtoReflect() protoreflect.Message {
-	mi := &file_tidegate_v1_admin_proto_msgTypes[15]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1100,7 +1188,7 @@ func (x *Target) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Target.ProtoReflect.Descriptor instead.
 func (*Target) Descriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{15}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *Target) GetInstanceId() string {
@@ -1147,7 +1235,7 @@ type GetRolloutRequest struct {
 
 func (x *GetRolloutRequest) Reset() {
 	*x = GetRolloutRequest{}
-	mi := &file_tidegate_v1_admin_proto_msgTypes[16]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1159,7 +1247,7 @@ func (x *GetRolloutRequest) String() string {
 func (*GetRolloutRequest) ProtoMessage() {}
 
 func (x *GetRolloutRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tidegate_v1_admin_proto_msgTypes[16]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1172,7 +1260,7 @@ func (x *GetRolloutRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRolloutRequest.ProtoReflect.Descriptor instead.
 func (*GetRolloutRequest) Descriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{16}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *GetRolloutRequest) GetId() int64 {
@@ -1194,7 +1282,7 @@ type GetRolloutResponse struct {
 
 func (x *GetRolloutResponse) Reset() {
 	*x = GetRolloutResponse{}
-	mi := &file_tidegate_v1_admin_proto_msgTypes[17]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1206,7 +1294,7 @@ func (x *GetRolloutResponse) String() string {
 func (*GetRolloutResponse) ProtoMessage() {}
 
 func (x *GetRolloutResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tidegate_v1_admin_proto_msgTypes[17]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1219,7 +1307,7 @@ func (x *GetRolloutResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRolloutResponse.ProtoReflect.Descriptor instead.
 func (*GetRolloutResponse) Descriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{17}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *GetRolloutResponse) GetRollout() *Rollout {
@@ -1261,7 +1349,7 @@ type ListRolloutsRequest struct {
 
 func (x *ListRolloutsRequest) Reset() {
 	*x = ListRolloutsRequest{}
-	mi := &file_tidegate_v1_admin_proto_msgTypes[18]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1273,7 +1361,7 @@ func (x *ListRolloutsRequest) String() string {
 func (*ListRolloutsRequest) ProtoMessage() {}
 
 func (x *ListRolloutsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tidegate_v1_admin_proto_msgTypes[18]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1286,7 +1374,7 @@ func (x *ListRolloutsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRolloutsRequest.ProtoReflect.Descriptor instead.
 func (*ListRolloutsRequest) Descriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{18}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ListRolloutsRequest) GetEnv() string {
@@ -1319,7 +1407,7 @@ type ListRolloutsResponse struct {
 
 func (x *ListRolloutsResponse) Reset() {
 	*x = ListRolloutsResponse{}
-	mi := &file_tidegate_v1_admin_proto_msgTypes[19]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1331,7 +1419,7 @@ func (x *ListRolloutsResponse) String() string {
 func (*ListRolloutsResponse) ProtoMessage() {}
 
 func (x *ListRolloutsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tidegate_v1_admin_proto_msgTypes[19]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1344,7 +1432,7 @@ func (x *ListRolloutsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRolloutsResponse.ProtoReflect.Descriptor instead.
 func (*ListRolloutsResponse) Descriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{19}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ListRolloutsResponse) GetRollouts() []*Rollout {
@@ -1364,7 +1452,7 @@ type RolloutActionRequest struct {
 
 func (x *RolloutActionRequest) Reset() {
 	*x = RolloutActionRequest{}
-	mi := &file_tidegate_v1_admin_proto_msgTypes[20]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1376,7 +1464,7 @@ func (x *RolloutActionRequest) String() string {
 func (*RolloutActionRequest) ProtoMessage() {}
 
 func (x *RolloutActionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tidegate_v1_admin_proto_msgTypes[20]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1389,7 +1477,7 @@ func (x *RolloutActionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RolloutActionRequest.ProtoReflect.Descriptor instead.
 func (*RolloutActionRequest) Descriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{20}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *RolloutActionRequest) GetId() int64 {
@@ -1415,7 +1503,7 @@ type RolloutActionResponse struct {
 
 func (x *RolloutActionResponse) Reset() {
 	*x = RolloutActionResponse{}
-	mi := &file_tidegate_v1_admin_proto_msgTypes[21]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1427,7 +1515,7 @@ func (x *RolloutActionResponse) String() string {
 func (*RolloutActionResponse) ProtoMessage() {}
 
 func (x *RolloutActionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tidegate_v1_admin_proto_msgTypes[21]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1440,7 +1528,7 @@ func (x *RolloutActionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RolloutActionResponse.ProtoReflect.Descriptor instead.
 func (*RolloutActionResponse) Descriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{21}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *RolloutActionResponse) GetState() string {
@@ -1461,7 +1549,7 @@ type UnfreezeRequest struct {
 
 func (x *UnfreezeRequest) Reset() {
 	*x = UnfreezeRequest{}
-	mi := &file_tidegate_v1_admin_proto_msgTypes[22]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1473,7 +1561,7 @@ func (x *UnfreezeRequest) String() string {
 func (*UnfreezeRequest) ProtoMessage() {}
 
 func (x *UnfreezeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tidegate_v1_admin_proto_msgTypes[22]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1486,7 +1574,7 @@ func (x *UnfreezeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnfreezeRequest.ProtoReflect.Descriptor instead.
 func (*UnfreezeRequest) Descriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{22}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *UnfreezeRequest) GetEnv() string {
@@ -1518,7 +1606,7 @@ type UnfreezeResponse struct {
 
 func (x *UnfreezeResponse) Reset() {
 	*x = UnfreezeResponse{}
-	mi := &file_tidegate_v1_admin_proto_msgTypes[23]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1530,7 +1618,7 @@ func (x *UnfreezeResponse) String() string {
 func (*UnfreezeResponse) ProtoMessage() {}
 
 func (x *UnfreezeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tidegate_v1_admin_proto_msgTypes[23]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1543,7 +1631,7 @@ func (x *UnfreezeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnfreezeResponse.ProtoReflect.Descriptor instead.
 func (*UnfreezeResponse) Descriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{23}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{25}
 }
 
 type ReleaseQuarantineRequest struct {
@@ -1558,7 +1646,7 @@ type ReleaseQuarantineRequest struct {
 
 func (x *ReleaseQuarantineRequest) Reset() {
 	*x = ReleaseQuarantineRequest{}
-	mi := &file_tidegate_v1_admin_proto_msgTypes[24]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1570,7 +1658,7 @@ func (x *ReleaseQuarantineRequest) String() string {
 func (*ReleaseQuarantineRequest) ProtoMessage() {}
 
 func (x *ReleaseQuarantineRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tidegate_v1_admin_proto_msgTypes[24]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1583,7 +1671,7 @@ func (x *ReleaseQuarantineRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleaseQuarantineRequest.ProtoReflect.Descriptor instead.
 func (*ReleaseQuarantineRequest) Descriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{24}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *ReleaseQuarantineRequest) GetEnv() string {
@@ -1622,7 +1710,7 @@ type ReleaseQuarantineResponse struct {
 
 func (x *ReleaseQuarantineResponse) Reset() {
 	*x = ReleaseQuarantineResponse{}
-	mi := &file_tidegate_v1_admin_proto_msgTypes[25]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1634,7 +1722,7 @@ func (x *ReleaseQuarantineResponse) String() string {
 func (*ReleaseQuarantineResponse) ProtoMessage() {}
 
 func (x *ReleaseQuarantineResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tidegate_v1_admin_proto_msgTypes[25]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1647,7 +1735,7 @@ func (x *ReleaseQuarantineResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleaseQuarantineResponse.ProtoReflect.Descriptor instead.
 func (*ReleaseQuarantineResponse) Descriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{25}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{27}
 }
 
 type ListInstancesRequest struct {
@@ -1660,7 +1748,7 @@ type ListInstancesRequest struct {
 
 func (x *ListInstancesRequest) Reset() {
 	*x = ListInstancesRequest{}
-	mi := &file_tidegate_v1_admin_proto_msgTypes[26]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1672,7 +1760,7 @@ func (x *ListInstancesRequest) String() string {
 func (*ListInstancesRequest) ProtoMessage() {}
 
 func (x *ListInstancesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tidegate_v1_admin_proto_msgTypes[26]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1685,7 +1773,7 @@ func (x *ListInstancesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInstancesRequest.ProtoReflect.Descriptor instead.
 func (*ListInstancesRequest) Descriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{26}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *ListInstancesRequest) GetEnv() string {
@@ -1718,7 +1806,7 @@ type Instance struct {
 
 func (x *Instance) Reset() {
 	*x = Instance{}
-	mi := &file_tidegate_v1_admin_proto_msgTypes[27]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1730,7 +1818,7 @@ func (x *Instance) String() string {
 func (*Instance) ProtoMessage() {}
 
 func (x *Instance) ProtoReflect() protoreflect.Message {
-	mi := &file_tidegate_v1_admin_proto_msgTypes[27]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1743,7 +1831,7 @@ func (x *Instance) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Instance.ProtoReflect.Descriptor instead.
 func (*Instance) Descriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{27}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *Instance) GetId() string {
@@ -1804,7 +1892,7 @@ type ListInstancesResponse struct {
 
 func (x *ListInstancesResponse) Reset() {
 	*x = ListInstancesResponse{}
-	mi := &file_tidegate_v1_admin_proto_msgTypes[28]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1816,7 +1904,7 @@ func (x *ListInstancesResponse) String() string {
 func (*ListInstancesResponse) ProtoMessage() {}
 
 func (x *ListInstancesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tidegate_v1_admin_proto_msgTypes[28]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1829,7 +1917,7 @@ func (x *ListInstancesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInstancesResponse.ProtoReflect.Descriptor instead.
 func (*ListInstancesResponse) Descriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{28}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *ListInstancesResponse) GetInstances() []*Instance {
@@ -1850,7 +1938,7 @@ type WatchEventsRequest struct {
 
 func (x *WatchEventsRequest) Reset() {
 	*x = WatchEventsRequest{}
-	mi := &file_tidegate_v1_admin_proto_msgTypes[29]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1862,7 +1950,7 @@ func (x *WatchEventsRequest) String() string {
 func (*WatchEventsRequest) ProtoMessage() {}
 
 func (x *WatchEventsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tidegate_v1_admin_proto_msgTypes[29]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1875,7 +1963,7 @@ func (x *WatchEventsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WatchEventsRequest.ProtoReflect.Descriptor instead.
 func (*WatchEventsRequest) Descriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{29}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *WatchEventsRequest) GetEnv() string {
@@ -1913,7 +2001,7 @@ type Event struct {
 
 func (x *Event) Reset() {
 	*x = Event{}
-	mi := &file_tidegate_v1_admin_proto_msgTypes[30]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1925,7 +2013,7 @@ func (x *Event) String() string {
 func (*Event) ProtoMessage() {}
 
 func (x *Event) ProtoReflect() protoreflect.Message {
-	mi := &file_tidegate_v1_admin_proto_msgTypes[30]
+	mi := &file_tidegate_v1_admin_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1938,7 +2026,7 @@ func (x *Event) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Event.ProtoReflect.Descriptor instead.
 func (*Event) Descriptor() ([]byte, []int) {
-	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{30}
+	return file_tidegate_v1_admin_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *Event) GetId() int64 {
@@ -1987,7 +2075,11 @@ var File_tidegate_v1_admin_proto protoreflect.FileDescriptor
 
 const file_tidegate_v1_admin_proto_rawDesc = "" +
 	"\n" +
-	"\x17tidegate/v1/admin.proto\x12\vtidegate.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"8\n" +
+	"\x17tidegate/v1/admin.proto\x12\vtidegate.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\x0f\n" +
+	"\rWhoAmIRequest\"8\n" +
+	"\x0eWhoAmIResponse\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x12\n" +
+	"\x04role\x18\x02 \x01(\tR\x04role\"8\n" +
 	"\rPutKeyRequest\x12'\n" +
 	"\x0fdefinition_yaml\x18\x01 \x01(\tR\x0edefinitionYaml\"4\n" +
 	"\x0ePutKeyResponse\x12\x10\n" +
@@ -2138,9 +2230,10 @@ const file_tidegate_v1_admin_proto_rawDesc = "" +
 	"\x04kind\x18\x04 \x01(\tR\x04kind\x12\x1b\n" +
 	"\tdata_json\x18\x05 \x01(\tR\bdataJson\x129\n" +
 	"\n" +
-	"created_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt2\x82\n" +
+	"created_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt2\xc5\n" +
 	"\n" +
 	"\fAdminService\x12A\n" +
+	"\x06WhoAmI\x12\x1a.tidegate.v1.WhoAmIRequest\x1a\x1b.tidegate.v1.WhoAmIResponse\x12A\n" +
 	"\x06PutKey\x12\x1a.tidegate.v1.PutKeyRequest\x1a\x1b.tidegate.v1.PutKeyResponse\x12G\n" +
 	"\bListKeys\x12\x1c.tidegate.v1.ListKeysRequest\x1a\x1d.tidegate.v1.ListKeysResponse\x12A\n" +
 	"\x06GetKey\x12\x1a.tidegate.v1.GetKeyRequest\x1a\x1b.tidegate.v1.GetKeyResponse\x12D\n" +
@@ -2173,93 +2266,97 @@ func file_tidegate_v1_admin_proto_rawDescGZIP() []byte {
 }
 
 var file_tidegate_v1_admin_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_tidegate_v1_admin_proto_msgTypes = make([]protoimpl.MessageInfo, 32)
+var file_tidegate_v1_admin_proto_msgTypes = make([]protoimpl.MessageInfo, 34)
 var file_tidegate_v1_admin_proto_goTypes = []any{
 	(PublishResponse_Outcome)(0),      // 0: tidegate.v1.PublishResponse.Outcome
-	(*PutKeyRequest)(nil),             // 1: tidegate.v1.PutKeyRequest
-	(*PutKeyResponse)(nil),            // 2: tidegate.v1.PutKeyResponse
-	(*ListKeysRequest)(nil),           // 3: tidegate.v1.ListKeysRequest
-	(*KeySummary)(nil),                // 4: tidegate.v1.KeySummary
-	(*ListKeysResponse)(nil),          // 5: tidegate.v1.ListKeysResponse
-	(*GetKeyRequest)(nil),             // 6: tidegate.v1.GetKeyRequest
-	(*Version)(nil),                   // 7: tidegate.v1.Version
-	(*GetKeyResponse)(nil),            // 8: tidegate.v1.GetKeyResponse
-	(*PublishRequest)(nil),            // 9: tidegate.v1.PublishRequest
-	(*PublishResponse)(nil),           // 10: tidegate.v1.PublishResponse
-	(*SetFirstVersionRequest)(nil),    // 11: tidegate.v1.SetFirstVersionRequest
-	(*SetFirstVersionResponse)(nil),   // 12: tidegate.v1.SetFirstVersionResponse
-	(*GetContentRequest)(nil),         // 13: tidegate.v1.GetContentRequest
-	(*GetContentResponse)(nil),        // 14: tidegate.v1.GetContentResponse
-	(*Rollout)(nil),                   // 15: tidegate.v1.Rollout
-	(*Target)(nil),                    // 16: tidegate.v1.Target
-	(*GetRolloutRequest)(nil),         // 17: tidegate.v1.GetRolloutRequest
-	(*GetRolloutResponse)(nil),        // 18: tidegate.v1.GetRolloutResponse
-	(*ListRolloutsRequest)(nil),       // 19: tidegate.v1.ListRolloutsRequest
-	(*ListRolloutsResponse)(nil),      // 20: tidegate.v1.ListRolloutsResponse
-	(*RolloutActionRequest)(nil),      // 21: tidegate.v1.RolloutActionRequest
-	(*RolloutActionResponse)(nil),     // 22: tidegate.v1.RolloutActionResponse
-	(*UnfreezeRequest)(nil),           // 23: tidegate.v1.UnfreezeRequest
-	(*UnfreezeResponse)(nil),          // 24: tidegate.v1.UnfreezeResponse
-	(*ReleaseQuarantineRequest)(nil),  // 25: tidegate.v1.ReleaseQuarantineRequest
-	(*ReleaseQuarantineResponse)(nil), // 26: tidegate.v1.ReleaseQuarantineResponse
-	(*ListInstancesRequest)(nil),      // 27: tidegate.v1.ListInstancesRequest
-	(*Instance)(nil),                  // 28: tidegate.v1.Instance
-	(*ListInstancesResponse)(nil),     // 29: tidegate.v1.ListInstancesResponse
-	(*WatchEventsRequest)(nil),        // 30: tidegate.v1.WatchEventsRequest
-	(*Event)(nil),                     // 31: tidegate.v1.Event
-	nil,                               // 32: tidegate.v1.Instance.LabelsEntry
-	(*timestamppb.Timestamp)(nil),     // 33: google.protobuf.Timestamp
+	(*WhoAmIRequest)(nil),             // 1: tidegate.v1.WhoAmIRequest
+	(*WhoAmIResponse)(nil),            // 2: tidegate.v1.WhoAmIResponse
+	(*PutKeyRequest)(nil),             // 3: tidegate.v1.PutKeyRequest
+	(*PutKeyResponse)(nil),            // 4: tidegate.v1.PutKeyResponse
+	(*ListKeysRequest)(nil),           // 5: tidegate.v1.ListKeysRequest
+	(*KeySummary)(nil),                // 6: tidegate.v1.KeySummary
+	(*ListKeysResponse)(nil),          // 7: tidegate.v1.ListKeysResponse
+	(*GetKeyRequest)(nil),             // 8: tidegate.v1.GetKeyRequest
+	(*Version)(nil),                   // 9: tidegate.v1.Version
+	(*GetKeyResponse)(nil),            // 10: tidegate.v1.GetKeyResponse
+	(*PublishRequest)(nil),            // 11: tidegate.v1.PublishRequest
+	(*PublishResponse)(nil),           // 12: tidegate.v1.PublishResponse
+	(*SetFirstVersionRequest)(nil),    // 13: tidegate.v1.SetFirstVersionRequest
+	(*SetFirstVersionResponse)(nil),   // 14: tidegate.v1.SetFirstVersionResponse
+	(*GetContentRequest)(nil),         // 15: tidegate.v1.GetContentRequest
+	(*GetContentResponse)(nil),        // 16: tidegate.v1.GetContentResponse
+	(*Rollout)(nil),                   // 17: tidegate.v1.Rollout
+	(*Target)(nil),                    // 18: tidegate.v1.Target
+	(*GetRolloutRequest)(nil),         // 19: tidegate.v1.GetRolloutRequest
+	(*GetRolloutResponse)(nil),        // 20: tidegate.v1.GetRolloutResponse
+	(*ListRolloutsRequest)(nil),       // 21: tidegate.v1.ListRolloutsRequest
+	(*ListRolloutsResponse)(nil),      // 22: tidegate.v1.ListRolloutsResponse
+	(*RolloutActionRequest)(nil),      // 23: tidegate.v1.RolloutActionRequest
+	(*RolloutActionResponse)(nil),     // 24: tidegate.v1.RolloutActionResponse
+	(*UnfreezeRequest)(nil),           // 25: tidegate.v1.UnfreezeRequest
+	(*UnfreezeResponse)(nil),          // 26: tidegate.v1.UnfreezeResponse
+	(*ReleaseQuarantineRequest)(nil),  // 27: tidegate.v1.ReleaseQuarantineRequest
+	(*ReleaseQuarantineResponse)(nil), // 28: tidegate.v1.ReleaseQuarantineResponse
+	(*ListInstancesRequest)(nil),      // 29: tidegate.v1.ListInstancesRequest
+	(*Instance)(nil),                  // 30: tidegate.v1.Instance
+	(*ListInstancesResponse)(nil),     // 31: tidegate.v1.ListInstancesResponse
+	(*WatchEventsRequest)(nil),        // 32: tidegate.v1.WatchEventsRequest
+	(*Event)(nil),                     // 33: tidegate.v1.Event
+	nil,                               // 34: tidegate.v1.Instance.LabelsEntry
+	(*timestamppb.Timestamp)(nil),     // 35: google.protobuf.Timestamp
 }
 var file_tidegate_v1_admin_proto_depIdxs = []int32{
-	4,  // 0: tidegate.v1.ListKeysResponse.keys:type_name -> tidegate.v1.KeySummary
-	33, // 1: tidegate.v1.Version.created_at:type_name -> google.protobuf.Timestamp
-	4,  // 2: tidegate.v1.GetKeyResponse.summary:type_name -> tidegate.v1.KeySummary
-	7,  // 3: tidegate.v1.GetKeyResponse.versions:type_name -> tidegate.v1.Version
+	6,  // 0: tidegate.v1.ListKeysResponse.keys:type_name -> tidegate.v1.KeySummary
+	35, // 1: tidegate.v1.Version.created_at:type_name -> google.protobuf.Timestamp
+	6,  // 2: tidegate.v1.GetKeyResponse.summary:type_name -> tidegate.v1.KeySummary
+	9,  // 3: tidegate.v1.GetKeyResponse.versions:type_name -> tidegate.v1.Version
 	0,  // 4: tidegate.v1.PublishResponse.outcome:type_name -> tidegate.v1.PublishResponse.Outcome
-	33, // 5: tidegate.v1.Rollout.created_at:type_name -> google.protobuf.Timestamp
-	33, // 6: tidegate.v1.Rollout.phase_started:type_name -> google.protobuf.Timestamp
-	33, // 7: tidegate.v1.Rollout.finished_at:type_name -> google.protobuf.Timestamp
-	15, // 8: tidegate.v1.GetRolloutResponse.rollout:type_name -> tidegate.v1.Rollout
-	16, // 9: tidegate.v1.GetRolloutResponse.targets:type_name -> tidegate.v1.Target
-	31, // 10: tidegate.v1.GetRolloutResponse.events:type_name -> tidegate.v1.Event
-	15, // 11: tidegate.v1.ListRolloutsResponse.rollouts:type_name -> tidegate.v1.Rollout
-	32, // 12: tidegate.v1.Instance.labels:type_name -> tidegate.v1.Instance.LabelsEntry
-	28, // 13: tidegate.v1.ListInstancesResponse.instances:type_name -> tidegate.v1.Instance
-	33, // 14: tidegate.v1.Event.created_at:type_name -> google.protobuf.Timestamp
-	1,  // 15: tidegate.v1.AdminService.PutKey:input_type -> tidegate.v1.PutKeyRequest
-	3,  // 16: tidegate.v1.AdminService.ListKeys:input_type -> tidegate.v1.ListKeysRequest
-	6,  // 17: tidegate.v1.AdminService.GetKey:input_type -> tidegate.v1.GetKeyRequest
-	9,  // 18: tidegate.v1.AdminService.Publish:input_type -> tidegate.v1.PublishRequest
-	11, // 19: tidegate.v1.AdminService.SetFirstVersion:input_type -> tidegate.v1.SetFirstVersionRequest
-	13, // 20: tidegate.v1.AdminService.GetContent:input_type -> tidegate.v1.GetContentRequest
-	17, // 21: tidegate.v1.AdminService.GetRollout:input_type -> tidegate.v1.GetRolloutRequest
-	19, // 22: tidegate.v1.AdminService.ListRollouts:input_type -> tidegate.v1.ListRolloutsRequest
-	21, // 23: tidegate.v1.AdminService.Approve:input_type -> tidegate.v1.RolloutActionRequest
-	21, // 24: tidegate.v1.AdminService.Pause:input_type -> tidegate.v1.RolloutActionRequest
-	21, // 25: tidegate.v1.AdminService.Resume:input_type -> tidegate.v1.RolloutActionRequest
-	21, // 26: tidegate.v1.AdminService.Abort:input_type -> tidegate.v1.RolloutActionRequest
-	23, // 27: tidegate.v1.AdminService.Unfreeze:input_type -> tidegate.v1.UnfreezeRequest
-	25, // 28: tidegate.v1.AdminService.ReleaseQuarantine:input_type -> tidegate.v1.ReleaseQuarantineRequest
-	27, // 29: tidegate.v1.AdminService.ListInstances:input_type -> tidegate.v1.ListInstancesRequest
-	30, // 30: tidegate.v1.AdminService.WatchEvents:input_type -> tidegate.v1.WatchEventsRequest
-	2,  // 31: tidegate.v1.AdminService.PutKey:output_type -> tidegate.v1.PutKeyResponse
-	5,  // 32: tidegate.v1.AdminService.ListKeys:output_type -> tidegate.v1.ListKeysResponse
-	8,  // 33: tidegate.v1.AdminService.GetKey:output_type -> tidegate.v1.GetKeyResponse
-	10, // 34: tidegate.v1.AdminService.Publish:output_type -> tidegate.v1.PublishResponse
-	12, // 35: tidegate.v1.AdminService.SetFirstVersion:output_type -> tidegate.v1.SetFirstVersionResponse
-	14, // 36: tidegate.v1.AdminService.GetContent:output_type -> tidegate.v1.GetContentResponse
-	18, // 37: tidegate.v1.AdminService.GetRollout:output_type -> tidegate.v1.GetRolloutResponse
-	20, // 38: tidegate.v1.AdminService.ListRollouts:output_type -> tidegate.v1.ListRolloutsResponse
-	22, // 39: tidegate.v1.AdminService.Approve:output_type -> tidegate.v1.RolloutActionResponse
-	22, // 40: tidegate.v1.AdminService.Pause:output_type -> tidegate.v1.RolloutActionResponse
-	22, // 41: tidegate.v1.AdminService.Resume:output_type -> tidegate.v1.RolloutActionResponse
-	22, // 42: tidegate.v1.AdminService.Abort:output_type -> tidegate.v1.RolloutActionResponse
-	24, // 43: tidegate.v1.AdminService.Unfreeze:output_type -> tidegate.v1.UnfreezeResponse
-	26, // 44: tidegate.v1.AdminService.ReleaseQuarantine:output_type -> tidegate.v1.ReleaseQuarantineResponse
-	29, // 45: tidegate.v1.AdminService.ListInstances:output_type -> tidegate.v1.ListInstancesResponse
-	31, // 46: tidegate.v1.AdminService.WatchEvents:output_type -> tidegate.v1.Event
-	31, // [31:47] is the sub-list for method output_type
-	15, // [15:31] is the sub-list for method input_type
+	35, // 5: tidegate.v1.Rollout.created_at:type_name -> google.protobuf.Timestamp
+	35, // 6: tidegate.v1.Rollout.phase_started:type_name -> google.protobuf.Timestamp
+	35, // 7: tidegate.v1.Rollout.finished_at:type_name -> google.protobuf.Timestamp
+	17, // 8: tidegate.v1.GetRolloutResponse.rollout:type_name -> tidegate.v1.Rollout
+	18, // 9: tidegate.v1.GetRolloutResponse.targets:type_name -> tidegate.v1.Target
+	33, // 10: tidegate.v1.GetRolloutResponse.events:type_name -> tidegate.v1.Event
+	17, // 11: tidegate.v1.ListRolloutsResponse.rollouts:type_name -> tidegate.v1.Rollout
+	34, // 12: tidegate.v1.Instance.labels:type_name -> tidegate.v1.Instance.LabelsEntry
+	30, // 13: tidegate.v1.ListInstancesResponse.instances:type_name -> tidegate.v1.Instance
+	35, // 14: tidegate.v1.Event.created_at:type_name -> google.protobuf.Timestamp
+	1,  // 15: tidegate.v1.AdminService.WhoAmI:input_type -> tidegate.v1.WhoAmIRequest
+	3,  // 16: tidegate.v1.AdminService.PutKey:input_type -> tidegate.v1.PutKeyRequest
+	5,  // 17: tidegate.v1.AdminService.ListKeys:input_type -> tidegate.v1.ListKeysRequest
+	8,  // 18: tidegate.v1.AdminService.GetKey:input_type -> tidegate.v1.GetKeyRequest
+	11, // 19: tidegate.v1.AdminService.Publish:input_type -> tidegate.v1.PublishRequest
+	13, // 20: tidegate.v1.AdminService.SetFirstVersion:input_type -> tidegate.v1.SetFirstVersionRequest
+	15, // 21: tidegate.v1.AdminService.GetContent:input_type -> tidegate.v1.GetContentRequest
+	19, // 22: tidegate.v1.AdminService.GetRollout:input_type -> tidegate.v1.GetRolloutRequest
+	21, // 23: tidegate.v1.AdminService.ListRollouts:input_type -> tidegate.v1.ListRolloutsRequest
+	23, // 24: tidegate.v1.AdminService.Approve:input_type -> tidegate.v1.RolloutActionRequest
+	23, // 25: tidegate.v1.AdminService.Pause:input_type -> tidegate.v1.RolloutActionRequest
+	23, // 26: tidegate.v1.AdminService.Resume:input_type -> tidegate.v1.RolloutActionRequest
+	23, // 27: tidegate.v1.AdminService.Abort:input_type -> tidegate.v1.RolloutActionRequest
+	25, // 28: tidegate.v1.AdminService.Unfreeze:input_type -> tidegate.v1.UnfreezeRequest
+	27, // 29: tidegate.v1.AdminService.ReleaseQuarantine:input_type -> tidegate.v1.ReleaseQuarantineRequest
+	29, // 30: tidegate.v1.AdminService.ListInstances:input_type -> tidegate.v1.ListInstancesRequest
+	32, // 31: tidegate.v1.AdminService.WatchEvents:input_type -> tidegate.v1.WatchEventsRequest
+	2,  // 32: tidegate.v1.AdminService.WhoAmI:output_type -> tidegate.v1.WhoAmIResponse
+	4,  // 33: tidegate.v1.AdminService.PutKey:output_type -> tidegate.v1.PutKeyResponse
+	7,  // 34: tidegate.v1.AdminService.ListKeys:output_type -> tidegate.v1.ListKeysResponse
+	10, // 35: tidegate.v1.AdminService.GetKey:output_type -> tidegate.v1.GetKeyResponse
+	12, // 36: tidegate.v1.AdminService.Publish:output_type -> tidegate.v1.PublishResponse
+	14, // 37: tidegate.v1.AdminService.SetFirstVersion:output_type -> tidegate.v1.SetFirstVersionResponse
+	16, // 38: tidegate.v1.AdminService.GetContent:output_type -> tidegate.v1.GetContentResponse
+	20, // 39: tidegate.v1.AdminService.GetRollout:output_type -> tidegate.v1.GetRolloutResponse
+	22, // 40: tidegate.v1.AdminService.ListRollouts:output_type -> tidegate.v1.ListRolloutsResponse
+	24, // 41: tidegate.v1.AdminService.Approve:output_type -> tidegate.v1.RolloutActionResponse
+	24, // 42: tidegate.v1.AdminService.Pause:output_type -> tidegate.v1.RolloutActionResponse
+	24, // 43: tidegate.v1.AdminService.Resume:output_type -> tidegate.v1.RolloutActionResponse
+	24, // 44: tidegate.v1.AdminService.Abort:output_type -> tidegate.v1.RolloutActionResponse
+	26, // 45: tidegate.v1.AdminService.Unfreeze:output_type -> tidegate.v1.UnfreezeResponse
+	28, // 46: tidegate.v1.AdminService.ReleaseQuarantine:output_type -> tidegate.v1.ReleaseQuarantineResponse
+	31, // 47: tidegate.v1.AdminService.ListInstances:output_type -> tidegate.v1.ListInstancesResponse
+	33, // 48: tidegate.v1.AdminService.WatchEvents:output_type -> tidegate.v1.Event
+	32, // [32:49] is the sub-list for method output_type
+	15, // [15:32] is the sub-list for method input_type
 	15, // [15:15] is the sub-list for extension type_name
 	15, // [15:15] is the sub-list for extension extendee
 	0,  // [0:15] is the sub-list for field type_name
@@ -2276,7 +2373,7 @@ func file_tidegate_v1_admin_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_tidegate_v1_admin_proto_rawDesc), len(file_tidegate_v1_admin_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   32,
+			NumMessages:   34,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

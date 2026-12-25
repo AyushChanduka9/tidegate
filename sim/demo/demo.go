@@ -9,7 +9,6 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
-	"strings"
 	"sync"
 	"time"
 
@@ -34,15 +33,6 @@ type Options struct {
 	Log     *slog.Logger
 }
 
-// group is a set of servers that all run one service and read one key.
-type group struct {
-	replay string
-	role   string
-	size   int
-}
-
-var groups = []group{{"bot-features", "bots", 40}, {"killswitch", "waf", 40}}
-
 func Run(ctx context.Context, o Options) error {
 	read := func(name string) []byte {
 		b, err := os.ReadFile(filepath.Join(o.PKI, name))
@@ -64,24 +54,24 @@ func Run(ctx context.Context, o Options) error {
 	fleet := &services.Fleet{}
 	var agents sync.WaitGroup
 	defer agents.Wait()
-	for _, g := range groups {
-		rp, err := find(g.replay)
-		if err != nil {
-			return err
+	list, err := Services()
+	if err != nil {
+		return err
+	}
+	for _, sv := range list {
+		if err := firstVersion(ctx, o, sv); err != nil {
+			return fmt.Errorf("prepare %s: %w", sv.Key, err)
 		}
-		if err := firstVersion(ctx, o, rp, g.role); err != nil {
-			return fmt.Errorf("prepare %s: %w", rp.Key, err)
-		}
-		old := int(rp.OldShare*float64(g.size) + 0.5)
-		for i := range g.size {
+		old := int(sv.Old*float64(sv.Size) + 0.5)
+		for i := range sv.Size {
 			version := "v2"
 			if i < old {
 				version = "v1"
 			}
-			id := fmt.Sprintf("%s-%02d", g.role, i+1)
-			labels := map[string]string{"role": g.role, "proxy_version": version}
+			id := fmt.Sprintf("%s-%02d", sv.Role, i+1)
+			labels := map[string]string{"role": sv.Role, "proxy_version": version, "region": region(i)}
 			root := filepath.Join(o.Root, id)
-			p, err := services.NewProcess(id, labels, root, "prod", rp.Key, func() services.App { return rp.NewApp(version) }, rp.IsBad)
+			p, err := services.NewProcess(id, labels, root, "prod", sv.Key, func() services.App { return sv.NewApp(labels) }, func([]byte) bool { return false })
 			if err != nil {
 				return err
 			}
@@ -112,21 +102,11 @@ func Run(ctx context.Context, o Options) error {
 	return nil
 }
 
-func find(name string) (replays.Replay, error) {
-	for _, r := range replays.All {
-		if r.Name == name {
-			return r, nil
-		}
-	}
-	return replays.Replay{}, fmt.Errorf("no replay %q", name)
-}
-
 // firstVersion creates the key and gives it a good config, once.
-func firstVersion(ctx context.Context, o Options, rp replays.Replay, role string) error {
-	yaml := strings.Replace(rp.KeyYAML, "{role: edge}", "{role: "+role+"}", 1)
+func firstVersion(ctx context.Context, o Options, sv Service) error {
 	var err error
 	for range 30 { // the control plane may still be starting
-		if _, err = o.Admin.PutKey(ctx, connect.NewRequest(&pb.PutKeyRequest{DefinitionYaml: yaml})); err == nil || connect.CodeOf(err) != connect.CodeUnavailable {
+		if _, err = o.Admin.PutKey(ctx, connect.NewRequest(&pb.PutKeyRequest{DefinitionYaml: sv.KeyYAML})); err == nil || connect.CodeOf(err) != connect.CodeUnavailable {
 			break
 		}
 		select {
@@ -138,14 +118,14 @@ func firstVersion(ctx context.Context, o Options, rp replays.Replay, role string
 	if err != nil {
 		return err
 	}
-	k, err := o.Admin.GetKey(ctx, connect.NewRequest(&pb.GetKeyRequest{Env: "prod", Key: rp.Key}))
+	k, err := o.Admin.GetKey(ctx, connect.NewRequest(&pb.GetKeyRequest{Env: "prod", Key: sv.Key}))
 	if err != nil || k.Msg.Summary.StableDigest != "" {
 		return err
 	}
-	pub, err := o.Admin.Publish(ctx, connect.NewRequest(&pb.PublishRequest{Env: "prod", Key: rp.Key, Content: rp.Good(0)}))
+	pub, err := o.Admin.Publish(ctx, connect.NewRequest(&pb.PublishRequest{Env: "prod", Key: sv.Key, Content: sv.Good}))
 	if err != nil {
 		return err
 	}
-	_, err = o.Admin.SetFirstVersion(ctx, connect.NewRequest(&pb.SetFirstVersionRequest{Env: "prod", Key: rp.Key, Digest: pub.Msg.Digest}))
+	_, err = o.Admin.SetFirstVersion(ctx, connect.NewRequest(&pb.SetFirstVersionRequest{Env: "prod", Key: sv.Key, Digest: pub.Msg.Digest}))
 	return err
 }

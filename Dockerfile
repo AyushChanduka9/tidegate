@@ -4,6 +4,8 @@ WORKDIR /web
 COPY web/package.json web/package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY web/ ./
+# The landing page shows the recorded results.
+COPY bench/results /bench/results
 RUN npm run build
 
 FROM golang:1.27.5-trixie AS build

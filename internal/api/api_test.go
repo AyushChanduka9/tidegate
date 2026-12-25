@@ -61,6 +61,11 @@ func TestRoles(t *testing.T) {
 			}
 		}
 	}
+	req := connect.NewRequest(&pb.WhoAmIRequest{})
+	req.Header().Set("Authorization", "Bearer token-of-ci")
+	if me, err := client.WhoAmI(ctx, req); err != nil || me.Msg.Name != "ci" || me.Msg.Role != "publisher" {
+		t.Errorf("WhoAmI: %v, %v", me, err)
+	}
 	for _, tok := range []string{"", "wrong"} {
 		if err := calls["list"](ctx, tok); connect.CodeOf(err) != connect.CodeUnauthenticated {
 			t.Errorf("token %q: %v", tok, err)

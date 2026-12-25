@@ -7,6 +7,8 @@ option go_package = "tidegate/gen/tidegate/v1;tidegatev1";
 
 // AdminService serves people, CI and the dashboard. Every call needs a bearer token.
 service AdminService {
+  // WhoAmI names the owner of the token.
+  rpc WhoAmI(WhoAmIRequest) returns (WhoAmIResponse);
   rpc PutKey(PutKeyRequest) returns (PutKeyResponse);
   rpc ListKeys(ListKeysRequest) returns (ListKeysResponse);
   rpc GetKey(GetKeyRequest) returns (GetKeyResponse);
@@ -28,6 +30,12 @@ service AdminService {
 
   rpc ListInstances(ListInstancesRequest) returns (ListInstancesResponse);
   rpc WatchEvents(WatchEventsRequest) returns (stream Event);
+}
+
+message WhoAmIRequest {}
+message WhoAmIResponse {
+  string name = 1;
+  string role = 2; // viewer, publisher or approver
 }
 
 message PutKeyRequest { string definition_yaml = 1; }

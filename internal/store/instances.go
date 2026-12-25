@@ -173,7 +173,7 @@ func (s *Store) ListInstances(ctx context.Context, env string, keyID, rolloutID 
 		LEFT JOIN assignments a ON a.instance_id = i.id AND a.key_id = $2
 		LEFT JOIN versions v ON v.id = a.version_id
 		LEFT JOIN rollout_targets t ON t.instance_id = i.id AND t.rollout_id = $3
-		WHERE i.env = $1 AND i.last_seen_at > now() - interval '10 minutes'
+		WHERE ($1 = '' OR i.env = $1) AND i.last_seen_at > now() - interval '10 minutes'
 		  AND ($2 = 0 OR a.key_id IS NOT NULL)
 		ORDER BY i.id`, env, keyID, rolloutID)
 	return pgx.CollectRows(rows, pgx.RowToStructByPos[InstanceView])

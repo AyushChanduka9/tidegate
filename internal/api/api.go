@@ -66,6 +66,7 @@ var allowed = map[string][]store.Role{
 }
 
 var readOnly = map[string]bool{
+	tidegatev1connect.AdminServiceWhoAmIProcedure:        true,
 	tidegatev1connect.AdminServiceListKeysProcedure:      true,
 	tidegatev1connect.AdminServiceGetKeyProcedure:        true,
 	tidegatev1connect.AdminServiceGetContentProcedure:    true,
@@ -152,6 +153,11 @@ func invalid(format string, a ...any) error {
 }
 
 // --- keys ---
+
+func (s *Server) WhoAmI(ctx context.Context, _ *connect.Request[pb.WhoAmIRequest]) (*connect.Response[pb.WhoAmIResponse], error) {
+	c := ctx.Value(callerKey{}).(caller)
+	return connect.NewResponse(&pb.WhoAmIResponse{Name: c.name, Role: string(c.role)}), nil
+}
 
 func (s *Server) PutKey(ctx context.Context, req *connect.Request[pb.PutKeyRequest]) (*connect.Response[pb.PutKeyResponse], error) {
 	def, err := keydef.Parse([]byte(req.Msg.DefinitionYaml))

@@ -5,6 +5,7 @@ tmp
 **/node_modules
 web/dist/*
 !web/dist/.gitkeep
-bench
+bench/*
+!bench/results
 deploy/terraform
 **/*.pem

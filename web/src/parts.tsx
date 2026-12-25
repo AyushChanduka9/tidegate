@@ -10,6 +10,7 @@ const tone: Record<string, [string, string]> = {
   PAUSED: ['warning', '❙❙'],
   ROLLING_BACK: ['critical', '↩'],
   ROLLED_BACK: ['critical', '↩'],
+  FROZEN: ['warning', '❄'],
   REJECTED: ['critical', '✕'],
   PASS: ['good', '✓'],
   FAIL: ['critical', '✕'],

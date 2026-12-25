@@ -75,6 +75,7 @@ const TOKEN = 'tidegate-token'
 export const token = {
   get: () => sessionStorage.getItem(TOKEN) ?? '',
   set: (t: string) => sessionStorage.setItem(TOKEN, t),
+  clear: () => sessionStorage.removeItem(TOKEN),
 }
 
 export class ApiError extends Error {
@@ -86,10 +87,26 @@ export class ApiError extends Error {
   }
 }
 
-export async function call<T>(method: string, body: object = {}): Promise<T> {
+export type Me = { name: string; role: string }
+export type PublishResult = { digest: string; rolloutId?: string; message: string }
+export type Scenario = { id: string; env: string; key: string; title: string; what: string; why: string; expect: string; content: object; emergency?: string }
+export type Demo = { accounts: { label: string; detail: string; token: string }[]; scenarios: Scenario[] }
+
+let demo: Promise<Demo | undefined> | undefined
+/** Scenarios and sign-ins of a demo installation. A real one has none. */
+export function useDemo(): Demo | undefined {
+  const [d, set] = useState<Demo>()
+  useEffect(() => {
+    demo ??= fetch('/demo.json').then((r) => (r.ok ? (r.json() as Promise<Demo>) : undefined))
+    demo.then(set, () => (demo = undefined))
+  }, [])
+  return d
+}
+
+export async function call<T>(method: string, body: object = {}, as = token.get()): Promise<T> {
   const resp = await fetch(`/tidegate.v1.AdminService/${method}`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token.get()}` },
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${as}` },
     body: JSON.stringify(body),
   })
   const data = await resp.json().catch(() => ({}))

@@ -159,7 +159,7 @@ func fleet(ctx context.Context, c *common, fs *flag.FlagSet, args []string) erro
 	servers := fs.String("servers", env("TIDEGATE_SERVERS", "https://localhost:7443"), "control plane URLs for agents, separated by commas")
 	o := demo.Options{Metrics: c.metrics, Log: slog.New(slog.NewTextHandler(os.Stderr, nil))}
 	fs.StringVar(&o.PKI, "pki", env("TIDEGATE_PKI", "./dev/pki"), "directory written by tg pki init")
-	fs.IntVar(&o.RPS, "rps", 50, "requests per second and server")
+	fs.IntVar(&o.RPS, "rps", 25, "requests per second and server")
 	if _, err := begin(ctx, fs, args); err != nil {
 		return err
 	}

@@ -1,4 +1,4 @@
-import { CheckResult, Event, parse, Risk, RolloutDetail, short, Target, time, useLive, words } from './api'
+import { CheckResult, Event, parse, Risk, Rollout, RolloutDetail, short, Target, time, useLive, words } from './api'
 import { Chart, Point } from './Chart'
 import { Action, Diff, Problem, State } from './parts'
 
@@ -13,19 +13,13 @@ export function RolloutView({ id }: { id: string }) {
     .filter((e) => e.kind === 'evaluated')
     .map((e) => ({ t: Date.parse(e.createdAt), ...parse<Evaluation>(e.dataJson)! }))
   const last = evaluations.at(-1)
-  const act = (label: string, danger = false) => <Action label={label} method={label} body={{ id }} danger={danger} done={refresh} />
 
   return (
     <section>
       <header className="head">
         <h1>Rollout {r.id}</h1>
         <State value={r.state} />
-        <div className="actions">
-          {r.state === 'AWAITING_APPROVAL' && act('Approve')}
-          {r.state === 'RUNNING' && act('Pause')}
-          {r.state === 'PAUSED' && act('Resume')}
-          {['RUNNING', 'PAUSED', 'AWAITING_APPROVAL', 'PENDING'].includes(r.state) && act('Abort', true)}
-        </div>
+        <Actions r={r} done={refresh} />
       </header>
       <p className="facts">
         <a href={`#/key/${r.env}/${r.key}`}>{r.key}</a> from <code>{short(r.fromDigest)}</code> to <code>{short(r.toDigest)}</code>, published by {r.publishedBy} at{' '}
@@ -75,6 +69,18 @@ export function RolloutView({ id }: { id: string }) {
   )
 }
 
+export function Actions({ r, done }: { r: Rollout; done: () => void }) {
+  const act = (label: string, danger = false) => <Action key={label} label={label} method={label} body={{ id: r.id }} danger={danger} done={done} />
+  return (
+    <div className="actions">
+      {r.state === 'AWAITING_APPROVAL' && act('Approve')}
+      {r.state === 'RUNNING' && act('Pause')}
+      {r.state === 'PAUSED' && act('Resume')}
+      {['RUNNING', 'PAUSED', 'AWAITING_APPROVAL', 'PENDING'].includes(r.state) && act('Abort', true)}
+    </div>
+  )
+}
+
 function series(evaluations: (Evaluation & { t: number })[], c: CheckResult): Point[] {
   return evaluations.flatMap((e) => {
     const m = e.checks?.find((x) => x.check === c.check && x.stratum === c.stratum)
@@ -82,7 +88,7 @@ function series(evaluations: (Evaluation & { t: number })[], c: CheckResult): Po
   })
 }
 
-function Waves({ r, targets }: { r: RolloutDetail['rollout']; targets: Target[] }) {
+export function Waves({ r, targets }: { r: RolloutDetail['rollout']; targets: Target[] }) {
   if (!r.waves) return null
   return (
     <ol className="waves">
@@ -179,7 +185,7 @@ export function RiskView({ risk }: { risk?: Risk }) {
   )
 }
 
-function Timeline({ events }: { events: Event[] }) {
+export function Timeline({ events }: { events: Event[] }) {
   return (
     <ol className="timeline">
       {events

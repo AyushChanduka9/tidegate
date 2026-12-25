@@ -33,6 +33,8 @@ const (
 // reflection-formatted method names, remove the leading slash and convert the remaining slash to a
 // period.
 const (
+	// AdminServiceWhoAmIProcedure is the fully-qualified name of the AdminService's WhoAmI RPC.
+	AdminServiceWhoAmIProcedure = "/tidegate.v1.AdminService/WhoAmI"
 	// AdminServicePutKeyProcedure is the fully-qualified name of the AdminService's PutKey RPC.
 	AdminServicePutKeyProcedure = "/tidegate.v1.AdminService/PutKey"
 	// AdminServiceListKeysProcedure is the fully-qualified name of the AdminService's ListKeys RPC.
@@ -74,6 +76,8 @@ const (
 
 // AdminServiceClient is a client for the tidegate.v1.AdminService service.
 type AdminServiceClient interface {
+	// WhoAmI names the owner of the token.
+	WhoAmI(context.Context, *connect.Request[v1.WhoAmIRequest]) (*connect.Response[v1.WhoAmIResponse], error)
 	PutKey(context.Context, *connect.Request[v1.PutKeyRequest]) (*connect.Response[v1.PutKeyResponse], error)
 	ListKeys(context.Context, *connect.Request[v1.ListKeysRequest]) (*connect.Response[v1.ListKeysResponse], error)
 	GetKey(context.Context, *connect.Request[v1.GetKeyRequest]) (*connect.Response[v1.GetKeyResponse], error)
@@ -105,6 +109,12 @@ func NewAdminServiceClient(httpClient connect.HTTPClient, baseURL string, opts .
 	baseURL = strings.TrimRight(baseURL, "/")
 	adminServiceMethods := v1.File_tidegate_v1_admin_proto.Services().ByName("AdminService").Methods()
 	return &adminServiceClient{
+		whoAmI: connect.NewClient[v1.WhoAmIRequest, v1.WhoAmIResponse](
+			httpClient,
+			baseURL+AdminServiceWhoAmIProcedure,
+			connect.WithSchema(adminServiceMethods.ByName("WhoAmI")),
+			connect.WithClientOptions(opts...),
+		),
 		putKey: connect.NewClient[v1.PutKeyRequest, v1.PutKeyResponse](
 			httpClient,
 			baseURL+AdminServicePutKeyProcedure,
@@ -206,6 +216,7 @@ func NewAdminServiceClient(httpClient connect.HTTPClient, baseURL string, opts .
 
 // adminServiceClient implements AdminServiceClient.
 type adminServiceClient struct {
+	whoAmI            *connect.Client[v1.WhoAmIRequest, v1.WhoAmIResponse]
 	putKey            *connect.Client[v1.PutKeyRequest, v1.PutKeyResponse]
 	listKeys          *connect.Client[v1.ListKeysRequest, v1.ListKeysResponse]
 	getKey            *connect.Client[v1.GetKeyRequest, v1.GetKeyResponse]
@@ -222,6 +233,11 @@ type adminServiceClient struct {
 	releaseQuarantine *connect.Client[v1.ReleaseQuarantineRequest, v1.ReleaseQuarantineResponse]
 	listInstances     *connect.Client[v1.ListInstancesRequest, v1.ListInstancesResponse]
 	watchEvents       *connect.Client[v1.WatchEventsRequest, v1.Event]
+}
+
+// WhoAmI calls tidegate.v1.AdminService.WhoAmI.
+func (c *adminServiceClient) WhoAmI(ctx context.Context, req *connect.Request[v1.WhoAmIRequest]) (*connect.Response[v1.WhoAmIResponse], error) {
+	return c.whoAmI.CallUnary(ctx, req)
 }
 
 // PutKey calls tidegate.v1.AdminService.PutKey.
@@ -306,6 +322,8 @@ func (c *adminServiceClient) WatchEvents(ctx context.Context, req *connect.Reque
 
 // AdminServiceHandler is an implementation of the tidegate.v1.AdminService service.
 type AdminServiceHandler interface {
+	// WhoAmI names the owner of the token.
+	WhoAmI(context.Context, *connect.Request[v1.WhoAmIRequest]) (*connect.Response[v1.WhoAmIResponse], error)
 	PutKey(context.Context, *connect.Request[v1.PutKeyRequest]) (*connect.Response[v1.PutKeyResponse], error)
 	ListKeys(context.Context, *connect.Request[v1.ListKeysRequest]) (*connect.Response[v1.ListKeysResponse], error)
 	GetKey(context.Context, *connect.Request[v1.GetKeyRequest]) (*connect.Response[v1.GetKeyResponse], error)
@@ -333,6 +351,12 @@ type AdminServiceHandler interface {
 // and JSON codecs. They also support gzip compression.
 func NewAdminServiceHandler(svc AdminServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
 	adminServiceMethods := v1.File_tidegate_v1_admin_proto.Services().ByName("AdminService").Methods()
+	adminServiceWhoAmIHandler := connect.NewUnaryHandler(
+		AdminServiceWhoAmIProcedure,
+		svc.WhoAmI,
+		connect.WithSchema(adminServiceMethods.ByName("WhoAmI")),
+		connect.WithHandlerOptions(opts...),
+	)
 	adminServicePutKeyHandler := connect.NewUnaryHandler(
 		AdminServicePutKeyProcedure,
 		svc.PutKey,
@@ -431,6 +455,8 @@ func NewAdminServiceHandler(svc AdminServiceHandler, opts ...connect.HandlerOpti
 	)
 	return "/tidegate.v1.AdminService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
+		case AdminServiceWhoAmIProcedure:
+			adminServiceWhoAmIHandler.ServeHTTP(w, r)
 		case AdminServicePutKeyProcedure:
 			adminServicePutKeyHandler.ServeHTTP(w, r)
 		case AdminServiceListKeysProcedure:
@@ -471,6 +497,10 @@ func NewAdminServiceHandler(svc AdminServiceHandler, opts ...connect.HandlerOpti
 
 // UnimplementedAdminServiceHandler returns CodeUnimplemented from all methods.
 type UnimplementedAdminServiceHandler struct{}
+
+func (UnimplementedAdminServiceHandler) WhoAmI(context.Context, *connect.Request[v1.WhoAmIRequest]) (*connect.Response[v1.WhoAmIResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tidegate.v1.AdminService.WhoAmI is not implemented"))
+}
 
 func (UnimplementedAdminServiceHandler) PutKey(context.Context, *connect.Request[v1.PutKeyRequest]) (*connect.Response[v1.PutKeyResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tidegate.v1.AdminService.PutKey is not implemented"))

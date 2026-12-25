@@ -36,15 +36,29 @@ You need Docker.
 make dev
 ```
 
-Open http://localhost:8080 and sign in with `local-demo-token-1`. The demo fleet has 80 servers and two keys. Then break something:
+Open http://localhost:8080, choose Sign in and pick a demo account. The demo has 164 servers in six services, and ten changes you can launch from the Overview page:
+
+![The overview while four scenarios run](docs/images/fleet.jpg)
+
+| Scenario | What goes wrong | How it ends |
+| --- | --- | --- |
+| A bug in the old version | One proxy version answers with errors | rolled back by the judge |
+| One region loses payments | A provider that was switched off | rolled back by the judge |
+| The process crashes at start | Division by a zero lifetime | rolled back, servers undo it alone |
+| Slower, without a single error | Many times the latency | rolled back by the p99 check |
+| One canary hurts everybody | A shared database is overloaded | paused, a person decides |
+| A generated file grows fourfold | 240 entries where 200 fit | rejected; twice freezes the key |
+| A required field is blank | A policy without a region | rejected by the schema |
+| An urgent fix at night | Nothing, but it is in a hurry | waits for a second person |
+| Two safe changes | Nothing | completed |
+
+The same works from the command line:
 
 ```
 docker compose -p tidegate exec -e TIDEGATE_TOKEN=local-demo-token-2 -e TIDEGATE_URL=http://tidegated-a:8080 sim tg publish edge/waf-rules examples/waf-rules-killswitch.json
 ```
 
-The file is valid and passes every guard. Watch the Fleet page: one old proxy and one new proxy get it, the old one starts to fail, and both go back. `examples/bot-features-oversized.json` on `edge/bot-features` is stopped before it reaches a server.
-
-To repeat it, open the Key page and press Release next to the version: a version that was rolled back is quarantined, and publishing it again does nothing until an approver releases it.
+A version that was rolled back is quarantined. Publishing the same file again does nothing until an approver releases it on the Config page. Scenarios stamp each launch with a new revision, so they can run again.
 
 `make down` stops everything and keeps the data.
 

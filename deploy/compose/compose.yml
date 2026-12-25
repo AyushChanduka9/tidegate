@@ -1,5 +1,5 @@
 # The whole system on one machine: two control plane replicas, their
-# dependencies and a demo fleet of 80 servers. Use the Makefile.
+# dependencies and a demo fleet of 164 servers. Use the Makefile.
 name: tidegate
 
 x-tools: &tools
@@ -10,8 +10,8 @@ x-control-plane: &control-plane
   <<: *tools
   # Bake times are ten times shorter than in production, so a demo rollout
   # takes about two minutes.
-  command: [tidegated, --time-scale, "0.1", --trial, 5s, --lost-after, 15s]
-  volumes: [pki:/data/pki:ro, blobs:/data/blobs]
+  command: [tidegated, --time-scale, "0.1", --trial, 5s, --lost-after, 15s, --demo, /etc/tidegate/demo.json]
+  volumes: [pki:/data/pki:ro, blobs:/data/blobs, ./demo.json:/etc/tidegate/demo.json:ro]
   depends_on:
     postgres: {condition: service_healthy}
     pki: {condition: service_completed_successfully}
@@ -22,8 +22,9 @@ x-control-plane-env: &control-plane-env
   TIDEGATE_PROMETHEUS: http://prometheus:9090
   TIDEGATE_BLOBS: /data/blobs
   TIDEGATE_PKI: /data/pki
-  # For this laptop only. The ports are bound to localhost.
-  TIDEGATE_TOKENS: demo:approver:local-demo-token-1,ci:publisher:local-demo-token-2
+  # For this laptop only. The ports are bound to localhost, and demo.json lists
+  # these tokens so that the sign-in page can offer them.
+  TIDEGATE_TOKENS: demo:approver:local-demo-token-1,ci:publisher:local-demo-token-2,oncall:approver:local-demo-token-3
   TIDEGATE_REVIEWER: ${TIDEGATE_REVIEWER:-off}
   ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
 

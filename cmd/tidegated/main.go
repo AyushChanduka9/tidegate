@@ -72,6 +72,7 @@ func run(ctx context.Context, log *slog.Logger) error {
 	trial := flag.Duration("trial", 30*time.Second, "how long an agent watches a new version before reporting APPLIED")
 	perSecond := flag.Float64("max-new-streams", 200, "new agent streams accepted per second")
 	reviewer := flag.String("reviewer", env("TIDEGATE_REVIEWER", "off"), "off or claude")
+	demo := flag.String("demo", env("TIDEGATE_DEMO", ""), "JSON file with scenarios and sign-ins for the dashboard; anyone who can open the dashboard can read it")
 	flag.Parse()
 
 	if *dsn == "" {
@@ -144,6 +145,14 @@ func run(ctx context.Context, log *slog.Logger) error {
 			return
 		}
 		fmt.Fprintln(w, "ok")
+	})
+	// Without --demo this is a 404, and the dashboard shows no demo features.
+	admin.HandleFunc("/demo.json", func(w http.ResponseWriter, r *http.Request) {
+		if *demo == "" {
+			http.NotFound(w, r)
+			return
+		}
+		http.ServeFile(w, r, *demo)
 	})
 	admin.Handle("/", web.Handler())
 
