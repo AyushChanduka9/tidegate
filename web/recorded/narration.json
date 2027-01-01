@@ -1,0 +1,17 @@
+{
+  "problem": { "from": 0.0, "seconds": 6.16, "text": "So, one bad config file can take down every server you have. All at once." },
+  "idea": { "from": 6.16, "seconds": 1.63, "text": "That’s why I built Tidegate." },
+  "few": { "from": 7.79, "seconds": 5.04, "text": "A change goes to just a few servers first, and if anything breaks, it gets pulled right back." },
+  "outage": { "from": 13.43, "seconds": 9.32, "text": "Let me show you. This is the kind of mistake that was behind Cloudflare’s December 2025 outage, just a lot smaller." },
+  "left": { "from": 22.75, "seconds": 4.49, "text": "On the left, it goes everywhere at once, and all 40 servers get the bad file." },
+  "right": { "from": 27.24, "seconds": 2.28, "text": "On the right, with Tidegate, it’s just 2." },
+  "system": { "from": 30.12, "seconds": 7.25, "text": "Okay, so this is the whole thing running. 164 simulated servers, across six services." },
+  "break": { "from": 37.37, "seconds": 7.7, "text": "And now I’m going to break it, on purpose. I’ll send one region’s payments to a provider that’s switched off." },
+  "wave": { "from": 45.67, "seconds": 3.45, "text": "It starts with just three servers, one in each region." },
+  "judge": { "from": 49.12, "seconds": 4.79, "text": "And it keeps comparing them with other servers in the same region that didn’t get the change." },
+  "test": { "from": 53.91, "seconds": 5.27, "text": "There’s a statistical test behind that, so it can tell a real problem from bad luck." },
+  "fail": { "from": 59.78, "seconds": 5.23, "text": "And there it is. Payments in Asia Pacific are failing. The other two regions are fine." },
+  "undo": { "from": 65.01, "seconds": 6.56, "text": "So it pulls the change back. All 24 servers are on the old version again, and nobody had to press a button." },
+  "record": { "from": 72.17, "seconds": 5.27, "text": "And you can always go back and see why. Every decision is saved, with the numbers behind it." },
+  "end": { "from": 77.44, "seconds": 5.96, "text": "So, that’s Tidegate. There’s a live demo you can try, and the code’s on GitHub." }
+}

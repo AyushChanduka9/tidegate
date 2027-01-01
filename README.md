@@ -2,7 +2,7 @@
 
 **Tidegate rolls configuration out the way careful teams roll out code: to a few servers, then more, and back by itself when something breaks.**
 
-**[Live demo](https://ayushchanduka9.github.io/tidegate/)** · **[Video, 71 seconds](https://ayushchanduka9.github.io/tidegate/demo.mp4)**
+**[Live demo](https://ayushchanduka9.github.io/tidegate/)** · **[Video with sound, 94 seconds](https://ayushchanduka9.github.io/tidegate/demo.mp4)**
 
 <a href="https://ayushchanduka9.github.io/tidegate/demo.mp4"><img src="docs/images/demo.jpg" width="720" alt="The fleet page during a rollout: three servers, one in each region, try the new version before the others"></a>
 
@@ -66,7 +66,7 @@ A version that was rolled back is quarantined. Publishing the same file again do
 
 `make down` stops everything and keeps the data.
 
-The [live demo](https://ayushchanduka9.github.io/tidegate/) is this dashboard without a server behind it. `make record` launches all ten changes on the running system and saves what the dashboard was told, second by second, and the site plays that back. `make video` films the running system.
+The [live demo](https://ayushchanduka9.github.io/tidegate/) is this dashboard without a server behind it. `make record` launches all ten changes on the running system and saves what the dashboard was told, second by second, and the site plays that back. `make video` films the running system in real time, timed to a narration. The narrator is an AI voice: [Spero-1](https://huggingface.co/cloud0day3/spero-1), an open speech model, reads the captions. It is licensed Apache 2.0, and so is [Qwen3-TTS](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base), which it builds on. The background music was made for this video.
 
 ## How it works
 

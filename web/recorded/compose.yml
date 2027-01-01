@@ -17,7 +17,7 @@ services:
         WORKDIR /film
         RUN npm install playwright@1.56.0
     ipc: host
-    volumes: [./film.mjs:/film/film.mjs:ro, ../../docs:/docs]
+    volumes: [./film.mjs:/film/film.mjs:ro, ./narration.json:/film/narration.json:ro, ./narration.m4a:/film/narration.m4a:ro, ./music.m4a:/film/music.m4a:ro, ../../docs:/docs]
     environment: {TIDEGATE_URL: http://tidegated-a:8080}
     networks: [demo]
     command: node film.mjs /docs/demo.mp4 /docs/images/demo.jpg
